@@ -132,6 +132,7 @@ mainStroke.Thickness = 1.5
 mainStroke.Parent = main
 
 -- BUTTON STYLE
+-- BUTTON STYLE
 local function styleButton(button)
     button.BackgroundColor3 = PURPLE
     button.BackgroundTransparency = 0.25
@@ -177,6 +178,7 @@ tabs.CanvasSize = UDim2.new(0, 0, 0, 0)
 tabs.ClipsDescendants = false
 tabs.ZIndex = 3
 tabs.Parent = main
+
 
 local tabLayout = Instance.new("UIListLayout")
 tabLayout.SortOrder = Enum.SortOrder.LayoutOrder
@@ -300,6 +302,7 @@ local function createButtonList(frameName, names, buttonHeight, spacing, textSiz
     scroll.ZIndex = 3
     scroll.Parent = content
 
+
     local layout = Instance.new("UIListLayout")
     layout.Padding = UDim.new(0, spacing)
     layout.SortOrder = Enum.SortOrder.LayoutOrder
@@ -374,6 +377,172 @@ local function createToolsTab()
     }, 30, 7, 11)
 end
 
+-- MUSIC TAB (по ID аудио из Roblox)
+local currentSound = nil
+
+local function stopMusic()
+    if currentSound then
+        currentSound:Destroy()
+        currentSound = nil
+    end
+end
+
+local function createMusicTab()
+    local scroll = Instance.new("ScrollingFrame")
+    scroll.Name = "MusicScroll"
+    scroll.Size = UDim2.new(1, 0, 1, 0)
+    scroll.BackgroundTransparency = 1
+    scroll.BorderSizePixel = 0
+    scroll.ScrollBarThickness = 3
+    scroll.AutomaticCanvasSize = Enum.AutomaticSize.Y
+    scroll.CanvasSize = UDim2.new(0, 0, 0, 0)
+    scroll.ClipsDescendants = false
+    scroll.ZIndex = 3
+    scroll.Parent = content
+
+
+    local layout = Instance.new("UIListLayout")
+    layout.Padding = UDim.new(0, 6)
+    layout.SortOrder = Enum.SortOrder.LayoutOrder
+    layout.Parent = scroll
+
+    -- СПИСОК ТРЕКОВ: {название, ID}. Добавляй новые строки сюда
+    local SONGS = {
+        {"AB4T", "17422173467"},
+        {"Alanwaad", "17422074849"},
+        {"Back & Front", "14145627474"},
+    }
+
+    local idRow = Instance.new("Frame")
+    idRow.Size = UDim2.new(1, -10, 0, 30)
+    idRow.BackgroundTransparency = 1
+    idRow.LayoutOrder = 0
+    idRow.ZIndex = 4
+    idRow.Parent = scroll
+
+    local idBox = Instance.new("TextBox")
+    idBox.Size = UDim2.new(1, -34, 1, 0)
+    idBox.PlaceholderText = "Audio ID"
+    idBox.PlaceholderColor3 = Color3.fromRGB(190, 190, 190)
+    idBox.Text = ""
+    idBox.ClearTextOnFocus = false
+    idBox.TextSize = 12
+    idBox.Parent = idRow
+    styleButton(idBox)
+
+    local arrowButton = Instance.new("TextButton")
+    arrowButton.Size = UDim2.new(0, 30, 1, 0)
+    arrowButton.Position = UDim2.new(1, -30, 0, 0)
+    arrowButton.Text = "▼"
+    arrowButton.TextSize = 12
+    arrowButton.Parent = idRow
+    styleButton(arrowButton)
+
+    local songList = Instance.new("Frame")
+    songList.Size = UDim2.new(1, -10, 0, 0)
+    songList.AutomaticSize = Enum.AutomaticSize.Y
+    songList.BackgroundTransparency = 1
+    songList.LayoutOrder = 1
+    songList.Visible = false
+    songList.ZIndex = 4
+    songList.Parent = scroll
+
+    local songLayout = Instance.new("UIListLayout")
+    songLayout.Padding = UDim.new(0, 4)
+    songLayout.SortOrder = Enum.SortOrder.LayoutOrder
+    songLayout.Parent = songList
+
+    for index, song in ipairs(SONGS) do
+        local songButton = Instance.new("TextButton")
+        songButton.Size = UDim2.new(1, 0, 0, 24)
+        songButton.LayoutOrder = index
+        songButton.Text = song[1]
+        songButton.TextSize = 10
+        songButton.TextTruncate = Enum.TextTruncate.AtEnd
+        songButton.Parent = songList
+        styleButton(songButton)
+
+        songButton.Activated:Connect(function()
+            idBox.Text = song[2]
+            songList.Visible = false
+            arrowButton.Text = "▼"
+        end)
+    end
+
+    arrowButton.Activated:Connect(function()
+        songList.Visible = not songList.Visible
+        arrowButton.Text = songList.Visible and "▲" or "▼"
+    end)
+
+    local playButton = Instance.new("TextButton")
+    playButton.Size = UDim2.new(1, -10, 0, 30)
+    playButton.LayoutOrder = 2
+    playButton.Text = "PLAY"
+    playButton.TextSize = 12
+    playButton.Parent = scroll
+    styleButton(playButton)
+
+    local stopButton = Instance.new("TextButton")
+    stopButton.Size = UDim2.new(1, -10, 0, 30)
+    stopButton.LayoutOrder = 3
+    stopButton.Text = "STOP"
+    stopButton.TextSize = 12
+    stopButton.Parent = scroll
+    styleButton(stopButton)
+
+    local statusLabel = Instance.new("TextLabel")
+    statusLabel.Size = UDim2.new(1, -10, 0, 20)
+    statusLabel.LayoutOrder = 4
+    statusLabel.BackgroundTransparency = 1
+    statusLabel.Text = "Ready"
+    statusLabel.TextColor3 = WHITE
+    statusLabel.TextSize = 10
+    statusLabel.Font = Enum.Font.Gotham
+    statusLabel.ZIndex = 4
+    statusLabel.Parent = scroll
+
+    playButton.Activated:Connect(function()
+        local id = idBox.Text:gsub("%D", "")
+        if id == "" then
+            statusLabel.Text = "Enter ID"
+            return
+        end
+
+        stopMusic()
+
+        local sound = Instance.new("Sound")
+        sound.Name = "HerobrineMusic"
+        sound.SoundId = "rbxassetid://" .. id
+        sound.Volume = 1
+        sound.Looped = true
+        sound.Parent = game:GetService("SoundService")
+        currentSound = sound
+        sound:Play()
+        statusLabel.Text = "Loading..."
+
+        task.spawn(function()
+            local waited = 0
+            while not sound.IsLoaded and waited < 5 and currentSound == sound do
+                task.wait(0.25)
+                waited += 0.25
+            end
+
+            if currentSound ~= sound then return end
+
+            if sound.IsLoaded then
+                statusLabel.Text = "Playing " .. id
+            else
+                statusLabel.Text = "Failed to load"
+            end
+        end)
+    end)
+
+    stopButton.Activated:Connect(function()
+        stopMusic()
+        statusLabel.Text = "Stopped"
+    end)
+end
+
 -- SHOW TAB
 local function showTab(name)
     homeScroll.Visible = name == "Home"
@@ -392,6 +561,8 @@ local function showTab(name)
         createAdminButtons()
     elseif name == "Tools" then
         createToolsTab()
+    elseif name == "Music" then
+        createMusicTab()
     elseif name == "Home" then
         updateHomeInfo()
     end
@@ -417,6 +588,7 @@ createTab("Hub")
 createTab("Admin")
 createTab("Scripts")
 createTab("Tools")
+createTab("Music")
 
 -- FLOATING IMAGE BUTTON
 local toggleButton = Instance.new("ImageButton")
