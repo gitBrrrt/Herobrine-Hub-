@@ -1,0 +1,472 @@
+local Players = game:GetService("Players")
+local MarketplaceService = game:GetService("MarketplaceService")
+local UserInputService = game:GetService("UserInputService")
+local StarterGui = game:GetService("StarterGui")
+
+local player = Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+
+-- WELCOME NOTIFICATION
+task.spawn(function()
+    local success, content = pcall(function()
+        local image, isReady = Players:GetUserThumbnailAsync(
+            2753712408,
+            Enum.ThumbnailType.HeadShot,
+            Enum.ThumbnailSize.Size420x420
+        )
+        return image
+    end)
+
+    if success then
+        for attempt = 1, 5 do
+            local sent = pcall(function()
+                StarterGui:SetCore("SendNotification", {
+                    Title = "Herobrine Hub",
+                    Text = "Welcome",
+                    Icon = content,
+                    Duration = 5
+                })
+            end)
+
+            if sent then
+                break
+            end
+
+            task.wait(1)
+        end
+    end
+end)
+
+local oldGui = playerGui:FindFirstChild("HerobrineHub")
+if oldGui then oldGui:Destroy() end
+
+-- COLORS
+local WHITE = Color3.fromRGB(255, 255, 255)
+local PURPLE = Color3.fromRGB(35, 15, 55)
+
+-- IMAGE
+local IMAGE_ID = "rbxthumb://type=Asset&id=73552351849290&w=420&h=420"
+
+-- SCRIPTS: имя кнопки (точно как в списках ниже) = ссылка на скрипт
+-- Новую кнопку: добавь имя в нужный список И строку сюда. Не забывай запятые!
+local SCRIPTS = {
+    ["Herobrine Esp"] = "https://pastebin.com/raw/i65tRPsS",
+    ["Herobrine Srd7"] = "https://pastebin.com/raw/8PXp162p",
+    ["Herobrine Fling"] = "https://github.com/sovetskii-shashlik/Test/raw/main/FlingGui",
+    ["Herobrine Bring"] = "https://github.com/sovetskii-shashlik/Test/raw/main/Shashlik%20Bring%20Parts%20V1",
+    ["Herobrine Ring"] = "https://pastebin.com/raw/1DRSYwmP",
+    ["Herobrine Scp"] = "https://github.com/sovetskii-shashlik/Test/raw/main/SCPGamesKiller.lua",
+    ["Herobrine vanish"] = "https://rawscripts.net/raw/Universal-Script-Invisible-script-20557",
+    ["Herobrine Dex"] = "https://raw.githubusercontent.com/infyiff/backup/refs/heads/main/dexplusplus.lua",
+    ["Herobrine Tp"] = "https://pastebin.com/raw/PBhyWd4S",
+    ["Herobrine Telk"] = "https://raw.githubusercontent.com/SAZXHUB/Control-update/main/README.md",
+    ["Herobrine R6"] = "https://pastefy.app/wa3v2Vgm/raw",
+    ["Herobrine R15"] = "https://pastefy.app/YZoglOyJ/raw",
+    ["Herobrine шашлык"] = "https://raw.githubusercontent.com/sovetskii-shashlik/Shashlik-executor-1.1/refs/heads/main/Шашлык%20машлык.txt",
+    ["Herobrine Yield"] = "https://raw.githubusercontent.com/EdgeIY/infiniteyield/master/source",
+    ["Herobrine tiger"] = "https://raw.githubusercontent.com/balintTheDevX/Tiger-X-V3/main/Tiger%20X%20V3.5%20Fixed",
+    -- остальные кнопки (пока без ссылок):
+    -- ["Herobrine Namls"] = "ссылка",
+    -- ["Herobrine Btl"] = "ссылка",
+    -- ["Herobrine ghost"] = "ссылка",
+
+}
+
+-- SCREEN GUI
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "HerobrineHub"
+screenGui.ResetOnSpawn = false
+screenGui.DisplayOrder = 999
+screenGui.ZIndexBehavior = Enum.ZIndexBehavior.Global
+screenGui.Parent = playerGui
+
+-- MAIN WINDOW
+local main = Instance.new("Frame")
+main.Name = "Main"
+main.Size = UDim2.new(0, 270, 0, 190)
+main.Position = UDim2.new(0.5, -135, 0.5, -95)
+main.BackgroundTransparency = 1
+main.BorderSizePixel = 0
+main.ClipsDescendants = true
+main.ZIndex = 1
+main.Active = true
+main.Draggable = true
+main.Parent = screenGui
+
+local mainCorner = Instance.new("UICorner")
+mainCorner.CornerRadius = UDim.new(0, 14)
+mainCorner.Parent = main
+
+-- BACKGROUND IMAGE
+local backgroundImage = Instance.new("ImageLabel")
+backgroundImage.Name = "BackgroundImage"
+backgroundImage.Size = UDim2.new(1, 0, 1, 0)
+backgroundImage.BackgroundTransparency = 1
+backgroundImage.BorderSizePixel = 0
+backgroundImage.Image = IMAGE_ID
+backgroundImage.ImageTransparency = 0
+backgroundImage.ScaleType = Enum.ScaleType.Crop
+backgroundImage.ZIndex = 1
+backgroundImage.Parent = main
+
+local bgCorner = Instance.new("UICorner")
+bgCorner.CornerRadius = UDim.new(0, 14)
+bgCorner.Parent = backgroundImage
+
+-- PURPLE OVERLAY
+local overlay = Instance.new("Frame")
+overlay.Size = UDim2.new(1, 0, 1, 0)
+overlay.BackgroundColor3 = PURPLE
+overlay.BackgroundTransparency = 0.55
+overlay.BorderSizePixel = 0
+overlay.ZIndex = 2
+overlay.Parent = main
+
+local overlayCorner = Instance.new("UICorner")
+overlayCorner.CornerRadius = UDim.new(0, 14)
+overlayCorner.Parent = overlay
+
+local mainStroke = Instance.new("UIStroke")
+mainStroke.Color = WHITE
+mainStroke.Thickness = 1.5
+mainStroke.Parent = main
+
+-- BUTTON STYLE
+local function styleButton(button)
+    button.BackgroundColor3 = PURPLE
+    button.BackgroundTransparency = 0.25
+    button.BorderSizePixel = 0
+    button.TextColor3 = WHITE
+    button.Font = Enum.Font.GothamBold
+    button.ZIndex = 4
+    button.ClipsDescendants = false
+
+    local corner = Instance.new("UICorner")
+    corner.CornerRadius = UDim.new(0, 8)
+    corner.Parent = button
+
+    local stroke = Instance.new("UIStroke")
+    stroke.Color = WHITE
+    stroke.Thickness = 1.5
+    stroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+    stroke.Parent = button
+end
+
+-- TITLE
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1, 0, 0, 35)
+title.Position = UDim2.new(0, 0, 0, 3)
+title.BackgroundTransparency = 1
+title.Text = "Herobrine Hub"
+title.TextColor3 = WHITE
+title.TextSize = 18
+title.Font = Enum.Font.GothamBold
+title.ZIndex = 4
+title.Parent = main
+
+-- TABS
+local tabs = Instance.new("ScrollingFrame")
+tabs.Name = "Tabs"
+tabs.Size = UDim2.new(0, 112, 0, 130)
+tabs.Position = UDim2.new(0, 10, 0, 50)
+tabs.BackgroundTransparency = 1
+tabs.BorderSizePixel = 0
+tabs.ScrollBarThickness = 3
+tabs.AutomaticCanvasSize = Enum.AutomaticSize.Y
+tabs.CanvasSize = UDim2.new(0, 0, 0, 0)
+tabs.ClipsDescendants = false
+tabs.ZIndex = 3
+tabs.Parent = main
+
+local tabLayout = Instance.new("UIListLayout")
+tabLayout.SortOrder = Enum.SortOrder.LayoutOrder
+tabLayout.Padding = UDim.new(0, 7)
+tabLayout.Parent = tabs
+
+-- CONTENT
+local content = Instance.new("Frame")
+content.Name = "Content"
+content.Position = UDim2.new(0, 135, 0, 45)
+content.Size = UDim2.new(0, 125, 0, 135)
+content.BackgroundTransparency = 1
+content.ClipsDescendants = false
+content.ZIndex = 3
+content.Parent = main
+
+-- HOME
+local homeScroll = Instance.new("ScrollingFrame")
+homeScroll.Name = "Home"
+homeScroll.Size = UDim2.new(1, 0, 1, 0)
+homeScroll.BackgroundTransparency = 1
+homeScroll.BorderSizePixel = 0
+homeScroll.ScrollBarThickness = 3
+homeScroll.AutomaticCanvasSize = Enum.AutomaticSize.Y
+homeScroll.CanvasSize = UDim2.new(0, 0, 0, 0)
+homeScroll.ZIndex = 3
+homeScroll.Parent = content
+
+local homeLayout = Instance.new("UIListLayout")
+homeLayout.Padding = UDim.new(0, 5)
+homeLayout.SortOrder = Enum.SortOrder.LayoutOrder
+homeLayout.Parent = homeScroll
+
+-- INFO ROWS
+local function createInfoRow(text)
+    local container = Instance.new("Frame")
+    container.Size = UDim2.new(1, -8, 0, 29)
+    container.BackgroundTransparency = 1
+    container.BorderSizePixel = 0
+    container.ClipsDescendants = false
+    container.ZIndex = 4
+    container.Parent = homeScroll
+
+    local row = Instance.new("TextLabel")
+    row.Size = UDim2.new(1, -4, 1, -4)
+    row.Position = UDim2.new(0, 2, 0, 2)
+    row.BackgroundColor3 = PURPLE
+    row.BackgroundTransparency = 0.25
+    row.BorderSizePixel = 0
+    row.TextColor3 = WHITE
+    row.TextSize = 10
+    row.Font = Enum.Font.Gotham
+    row.TextXAlignment = Enum.TextXAlignment.Left
+    row.TextTruncate = Enum.TextTruncate.AtEnd
+    row.Text = text
+    row.ZIndex = 5
+    row.Parent = container
+
+    local padding = Instance.new("UIPadding")
+    padding.PaddingLeft = UDim.new(0, 6)
+    padding.Parent = row
+
+    local corner = Instance.new("UICorner")
+    corner.CornerRadius = UDim.new(0, 7)
+    corner.Parent = row
+
+    local stroke = Instance.new("UIStroke")
+    stroke.Color = WHITE
+    stroke.Thickness = 1.5
+    stroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+    stroke.Parent = row
+
+    return row
+end
+
+local usernameRow = createInfoRow("Username: " .. player.Name)
+local displayNameRow = createInfoRow("Display Name: " .. player.DisplayName)
+local userIdRow = createInfoRow("User ID: " .. player.UserId)
+local accountAgeRow = createInfoRow("Account Age: " .. player.AccountAge .. " days")
+local gameNameRow = createInfoRow("Game Name: " .. game.Name)
+local gameIdRow = createInfoRow("Game ID: " .. game.GameId)
+local playersRow = createInfoRow("Players in Server: " .. #Players:GetPlayers())
+
+local gameName = game.Name
+
+task.spawn(function()
+    local success, info = pcall(function()
+        return MarketplaceService:GetProductInfo(game.PlaceId)
+    end)
+
+    if success and info and info.Name then
+        gameName = info.Name
+        gameNameRow.Text = "Game Name: " .. gameName
+    end
+end)
+
+local function updateHomeInfo()
+    usernameRow.Text = "Username: " .. player.Name
+    displayNameRow.Text = "Display Name: " .. player.DisplayName
+    userIdRow.Text = "User ID: " .. player.UserId
+    accountAgeRow.Text = "Account Age: " .. player.AccountAge .. " days"
+    gameNameRow.Text = "Game Name: " .. gameName
+    gameIdRow.Text = "Game ID: " .. game.GameId
+    playersRow.Text = "Players in Server: " .. #Players:GetPlayers()
+end
+
+Players.PlayerAdded:Connect(updateHomeInfo)
+Players.PlayerRemoving:Connect(updateHomeInfo)
+
+-- CREATE BUTTON LIST
+local function createButtonList(frameName, names, buttonHeight, spacing, textSize)
+    local scroll = Instance.new("ScrollingFrame")
+    scroll.Name = frameName
+    scroll.Size = UDim2.new(1, 0, 1, 0)
+    scroll.BackgroundTransparency = 1
+    scroll.BorderSizePixel = 0
+    scroll.ScrollBarThickness = 3
+    scroll.AutomaticCanvasSize = Enum.AutomaticSize.Y
+    scroll.CanvasSize = UDim2.new(0, 0, 0, 0)
+    scroll.ClipsDescendants = false
+    scroll.ZIndex = 3
+    scroll.Parent = content
+
+    local layout = Instance.new("UIListLayout")
+    layout.Padding = UDim.new(0, spacing)
+    layout.SortOrder = Enum.SortOrder.LayoutOrder
+    layout.Parent = scroll
+
+    for index, name in ipairs(names) do
+        local button = Instance.new("TextButton")
+        button.Size = UDim2.new(1, -10, 0, buttonHeight)
+        button.Text = name
+        button.TextSize = textSize
+        button.LayoutOrder = index
+        button.Parent = scroll
+
+        styleButton(button)
+
+        button.Activated:Connect(function()
+            local url = SCRIPTS[name]
+            if not url then
+                warn("Herobrine Hub: нет ссылки для кнопки '" .. name .. "'")
+                return
+            end
+
+            local ok, err = pcall(function()
+                loadstring(game:HttpGet(url))()
+            end)
+            if not ok then
+                warn("Herobrine Hub: " .. tostring(err))
+            end
+        end)
+    end
+end
+
+-- HUB BUTTONS
+local function createHubButtons()
+    createButtonList("HubScroll", {
+        "Herobrine tiger",
+        "Herobrine ghost",
+        "Herobrine шашлык"
+    }, 30, 7, 12)
+end
+
+-- SCRIPTS BUTTONS
+local function createScriptsButtons()
+    createButtonList("ScriptsScroll", {
+        "Herobrine Esp",
+        "Herobrine Srd7",
+        "Herobrine Fling",
+        "Herobrine Bring",
+        "Herobrine Ring",
+        "Herobrine Scp",
+        "Herobrine vanish",
+        "Herobrine Dex"
+    }, 27, 6, 11)
+end
+
+-- ADMIN BUTTONS
+local function createAdminButtons()
+    createButtonList("AdminScroll", {
+        "Herobrine Yield",
+        "Herobrine Namls"
+    }, 30, 7, 11)
+end
+
+-- TOOLS BUTTONS
+local function createToolsTab()
+    createButtonList("ToolsScroll", {
+        "Herobrine Tp",
+        "Herobrine Telk",
+        "Herobrine R6",
+        "Herobrine R15",
+        "Herobrine Btl"
+    }, 30, 7, 11)
+end
+
+-- SHOW TAB
+local function showTab(name)
+    homeScroll.Visible = name == "Home"
+
+    for _, child in ipairs(content:GetChildren()) do
+        if child ~= homeScroll then
+            child:Destroy()
+        end
+    end
+
+    if name == "Hub" then
+        createHubButtons()
+    elseif name == "Scripts" then
+        createScriptsButtons()
+    elseif name == "Admin" then
+        createAdminButtons()
+    elseif name == "Tools" then
+        createToolsTab()
+    elseif name == "Home" then
+        updateHomeInfo()
+    end
+end
+
+-- CREATE TABS
+local function createTab(name)
+    local button = Instance.new("TextButton")
+    button.Size = UDim2.new(1, -8, 0, 26)
+    button.Text = name
+    button.TextSize = 13
+    button.Parent = tabs
+
+    styleButton(button)
+
+    button.MouseButton1Click:Connect(function()
+        showTab(name)
+    end)
+end
+
+createTab("Home")
+createTab("Hub")
+createTab("Admin")
+createTab("Scripts")
+createTab("Tools")
+
+-- FLOATING IMAGE BUTTON
+local toggleButton = Instance.new("ImageButton")
+toggleButton.Name = "H"
+toggleButton.Size = UDim2.new(0, 48, 0, 48)
+toggleButton.Position = UDim2.new(0.5, -24, 0.02, 0)
+toggleButton.Image = IMAGE_ID
+toggleButton.ImageTransparency = 0
+toggleButton.ScaleType = Enum.ScaleType.Crop
+toggleButton.BackgroundColor3 = PURPLE
+toggleButton.BackgroundTransparency = 0.15
+toggleButton.BorderSizePixel = 0
+toggleButton.AutoButtonColor = true
+toggleButton.ZIndex = 10
+toggleButton.Parent = screenGui
+
+local toggleCorner = Instance.new("UICorner")
+toggleCorner.CornerRadius = UDim.new(0, 10)
+toggleCorner.Parent = toggleButton
+
+local toggleStroke = Instance.new("UIStroke")
+toggleStroke.Color = WHITE
+toggleStroke.Thickness = 1.5
+toggleStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+toggleStroke.Parent = toggleButton
+
+-- DRAG IMAGE BUTTON
+toggleButton.Active = true
+toggleButton.Draggable = true
+
+local pressInput
+local pressPosition
+
+toggleButton.InputBegan:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseButton1
+    or input.UserInputType == Enum.UserInputType.Touch then
+        pressInput = input
+        pressPosition = toggleButton.AbsolutePosition
+    end
+end)
+
+-- тап = палец отпущен, а кнопка почти не сдвинулась (Draggable мог её уже утащить)
+UserInputService.InputEnded:Connect(function(input)
+    if input == pressInput then
+        pressInput = nil
+        if (toggleButton.AbsolutePosition - pressPosition).Magnitude < 5 then
+            main.Visible = not main.Visible
+        end
+    end
+end)
+
+-- START
+showTab("Home")
