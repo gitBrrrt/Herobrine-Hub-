@@ -6,7 +6,6 @@ local StarterGui = game:GetService("StarterGui")
 local player = Players.LocalPlayer
 local playerGui = player:WaitForChild("PlayerGui")
 
--- WELCOME NOTIFICATION
 task.spawn(function()
     local success, content = pcall(function()
         local image, isReady = Players:GetUserThumbnailAsync(
@@ -40,15 +39,11 @@ end)
 local oldGui = playerGui:FindFirstChild("HerobrineHub")
 if oldGui then oldGui:Destroy() end
 
--- COLORS
 local WHITE = Color3.fromRGB(255, 255, 255)
 local PURPLE = Color3.fromRGB(35, 15, 55)
 
--- IMAGE
 local IMAGE_ID = "rbxthumb://type=Asset&id=73552351849290&w=420&h=420"
 
--- SCRIPTS: имя кнопки (точно как в списках ниже) = ссылка на скрипт
--- Новую кнопку: добавь имя в нужный список И строку сюда. Не забывай запятые!
 local SCRIPTS = {
     ["Herobrine Esp"] = "https://pastebin.com/raw/i65tRPsS",
     ["Herobrine Srd7"] = "https://pastebin.com/raw/8PXp162p",
@@ -62,17 +57,17 @@ local SCRIPTS = {
     ["Herobrine Telk"] = "https://raw.githubusercontent.com/SAZXHUB/Control-update/main/README.md",
     ["Herobrine R6"] = "https://pastefy.app/wa3v2Vgm/raw",
     ["Herobrine R15"] = "https://pastefy.app/YZoglOyJ/raw",
-    ["Herobrine шашлык"] = "https://raw.githubusercontent.com/sovetskii-shashlik/Shashlik-executor-1.1/refs/heads/main/Шашлык%20машлык.txt",
+    ["Herobrine Shashlik"] = "https://raw.githubusercontent.com/sovetskii-shashlik/Shashlik-executor-1.1/refs/heads/main/%D0%A8%D0%B0%D1%88%D0%BB%D1%8B%D0%BA%20%D0%BC%D0%B0%D1%88%D0%BB%D1%8B%D0%BA.txt",
     ["Herobrine Yield"] = "https://raw.githubusercontent.com/EdgeIY/infiniteyield/master/source",
     ["Herobrine tiger"] = "https://raw.githubusercontent.com/balintTheDevX/Tiger-X-V3/main/Tiger%20X%20V3.5%20Fixed",
-    -- остальные кнопки (пока без ссылок):
-    -- ["Herobrine Namls"] = "ссылка",
-    -- ["Herobrine Btl"] = "ссылка",
-    -- ["Herobrine ghost"] = "ссылка",
+    ["Herobrine Synaps"] = "https://raw.githubusercontent.com/sovetskii-shashlik/Synapse-x/refs/heads/main/Synapse%20x",
+    ["Herobrine Namls"] = "https://scriptblox.com/raw/Universal-Script-Nameless-admin-14114",
+    ["Herobrine Brock"] = 'https://raw.githubusercontent.com/TheDarkoneMarcillisePex/Other-Scripts/main/Brook%20Haven%20Gui',
+    ["Herobrine ftap"] = "https://raw.githubusercontent.com/Bruhiscrazy/codespaces-blank/refs/heads/main/FTAPadminwatch.lua",
+    ["Herobrine Guess"] = "https://scriptblox.com/raw/Guess-the-Slapper-KEYLESS-OP-GUI-230498",
 
 }
 
--- SCREEN GUI
 local screenGui = Instance.new("ScreenGui")
 screenGui.Name = "HerobrineHub"
 screenGui.ResetOnSpawn = false
@@ -80,11 +75,10 @@ screenGui.DisplayOrder = 999
 screenGui.ZIndexBehavior = Enum.ZIndexBehavior.Global
 screenGui.Parent = playerGui
 
--- MAIN WINDOW
 local main = Instance.new("Frame")
 main.Name = "Main"
-main.Size = UDim2.new(0, 270, 0, 190)
-main.Position = UDim2.new(0.5, -135, 0.5, -95)
+main.Size = UDim2.new(0, 230, 0, 150)
+main.Position = UDim2.new(0.5, -115, 0.5, -75)
 main.BackgroundTransparency = 1
 main.BorderSizePixel = 0
 main.ClipsDescendants = true
@@ -94,10 +88,9 @@ main.Draggable = true
 main.Parent = screenGui
 
 local mainCorner = Instance.new("UICorner")
-mainCorner.CornerRadius = UDim.new(0, 14)
+mainCorner.CornerRadius = UDim.new(0, 0)
 mainCorner.Parent = main
 
--- BACKGROUND IMAGE
 local backgroundImage = Instance.new("ImageLabel")
 backgroundImage.Name = "BackgroundImage"
 backgroundImage.Size = UDim2.new(1, 0, 1, 0)
@@ -110,10 +103,9 @@ backgroundImage.ZIndex = 1
 backgroundImage.Parent = main
 
 local bgCorner = Instance.new("UICorner")
-bgCorner.CornerRadius = UDim.new(0, 14)
+bgCorner.CornerRadius = UDim.new(0, 0)
 bgCorner.Parent = backgroundImage
 
--- PURPLE OVERLAY
 local overlay = Instance.new("Frame")
 overlay.Size = UDim2.new(1, 0, 1, 0)
 overlay.BackgroundColor3 = PURPLE
@@ -123,7 +115,7 @@ overlay.ZIndex = 2
 overlay.Parent = main
 
 local overlayCorner = Instance.new("UICorner")
-overlayCorner.CornerRadius = UDim.new(0, 14)
+overlayCorner.CornerRadius = UDim.new(0, 0)
 overlayCorner.Parent = overlay
 
 local mainStroke = Instance.new("UIStroke")
@@ -131,8 +123,6 @@ mainStroke.Color = WHITE
 mainStroke.Thickness = 1.5
 mainStroke.Parent = main
 
--- BUTTON STYLE
--- BUTTON STYLE
 local function styleButton(button)
     button.BackgroundColor3 = PURPLE
     button.BackgroundTransparency = 0.25
@@ -143,7 +133,7 @@ local function styleButton(button)
     button.ClipsDescendants = false
 
     local corner = Instance.new("UICorner")
-    corner.CornerRadius = UDim.new(0, 8)
+    corner.CornerRadius = UDim.new(0, 0)
     corner.Parent = button
 
     local stroke = Instance.new("UIStroke")
@@ -153,23 +143,31 @@ local function styleButton(button)
     stroke.Parent = button
 end
 
--- TITLE
+local headerBar = Instance.new("Frame")
+headerBar.Name = "HeaderBar"
+headerBar.Size = UDim2.new(1, 0, 0, 32)
+headerBar.Position = UDim2.new(0, 0, 0, 0)
+headerBar.BackgroundColor3 = PURPLE
+headerBar.BackgroundTransparency = 0
+headerBar.BorderSizePixel = 0
+headerBar.ZIndex = 6
+headerBar.Parent = main
+
 local title = Instance.new("TextLabel")
-title.Size = UDim2.new(1, 0, 0, 35)
-title.Position = UDim2.new(0, 0, 0, 3)
+title.Size = UDim2.new(1, 0, 0, 32)
+title.Position = UDim2.new(0, 0, 0, 0)
 title.BackgroundTransparency = 1
 title.Text = "Herobrine Hub"
 title.TextColor3 = WHITE
-title.TextSize = 18
+title.TextSize = 14
 title.Font = Enum.Font.GothamBold
-title.ZIndex = 4
+title.ZIndex = 7
 title.Parent = main
 
--- TABS
 local tabs = Instance.new("ScrollingFrame")
 tabs.Name = "Tabs"
-tabs.Size = UDim2.new(0, 112, 0, 130)
-tabs.Position = UDim2.new(0, 10, 0, 50)
+tabs.Size = UDim2.new(0, 86, 0, 108)
+tabs.Position = UDim2.new(0, 6, 0, 36)
 tabs.BackgroundTransparency = 1
 tabs.BorderSizePixel = 0
 tabs.ScrollBarThickness = 3
@@ -179,23 +177,20 @@ tabs.ClipsDescendants = false
 tabs.ZIndex = 3
 tabs.Parent = main
 
-
 local tabLayout = Instance.new("UIListLayout")
 tabLayout.SortOrder = Enum.SortOrder.LayoutOrder
-tabLayout.Padding = UDim.new(0, 7)
+tabLayout.Padding = UDim.new(0, 3)
 tabLayout.Parent = tabs
 
--- CONTENT
 local content = Instance.new("Frame")
 content.Name = "Content"
-content.Position = UDim2.new(0, 135, 0, 45)
-content.Size = UDim2.new(0, 125, 0, 135)
+content.Position = UDim2.new(0, 98, 0, 36)
+content.Size = UDim2.new(0, 124, 0, 108)
 content.BackgroundTransparency = 1
 content.ClipsDescendants = false
 content.ZIndex = 3
 content.Parent = main
 
--- HOME
 local homeScroll = Instance.new("ScrollingFrame")
 homeScroll.Name = "Home"
 homeScroll.Size = UDim2.new(1, 0, 1, 0)
@@ -208,14 +203,13 @@ homeScroll.ZIndex = 3
 homeScroll.Parent = content
 
 local homeLayout = Instance.new("UIListLayout")
-homeLayout.Padding = UDim.new(0, 5)
+homeLayout.Padding = UDim.new(0, 3)
 homeLayout.SortOrder = Enum.SortOrder.LayoutOrder
 homeLayout.Parent = homeScroll
 
--- INFO ROWS
 local function createInfoRow(text)
     local container = Instance.new("Frame")
-    container.Size = UDim2.new(1, -8, 0, 29)
+    container.Size = UDim2.new(1, -8, 0, 22)
     container.BackgroundTransparency = 1
     container.BorderSizePixel = 0
     container.ClipsDescendants = false
@@ -229,7 +223,7 @@ local function createInfoRow(text)
     row.BackgroundTransparency = 0.25
     row.BorderSizePixel = 0
     row.TextColor3 = WHITE
-    row.TextSize = 10
+    row.TextSize = 9
     row.Font = Enum.Font.Gotham
     row.TextXAlignment = Enum.TextXAlignment.Left
     row.TextTruncate = Enum.TextTruncate.AtEnd
@@ -242,7 +236,7 @@ local function createInfoRow(text)
     padding.Parent = row
 
     local corner = Instance.new("UICorner")
-    corner.CornerRadius = UDim.new(0, 7)
+    corner.CornerRadius = UDim.new(0, 0)
     corner.Parent = row
 
     local stroke = Instance.new("UIStroke")
@@ -288,7 +282,6 @@ end
 Players.PlayerAdded:Connect(updateHomeInfo)
 Players.PlayerRemoving:Connect(updateHomeInfo)
 
--- CREATE BUTTON LIST
 local function createButtonList(frameName, names, buttonHeight, spacing, textSize)
     local scroll = Instance.new("ScrollingFrame")
     scroll.Name = frameName
@@ -302,7 +295,6 @@ local function createButtonList(frameName, names, buttonHeight, spacing, textSiz
     scroll.ZIndex = 3
     scroll.Parent = content
 
-
     local layout = Instance.new("UIListLayout")
     layout.Padding = UDim.new(0, spacing)
     layout.SortOrder = Enum.SortOrder.LayoutOrder
@@ -310,7 +302,7 @@ local function createButtonList(frameName, names, buttonHeight, spacing, textSiz
 
     for index, name in ipairs(names) do
         local button = Instance.new("TextButton")
-        button.Size = UDim2.new(1, -10, 0, buttonHeight)
+        button.Size = UDim2.new(1, -8, 0, buttonHeight)
         button.Text = name
         button.TextSize = textSize
         button.LayoutOrder = index
@@ -321,7 +313,7 @@ local function createButtonList(frameName, names, buttonHeight, spacing, textSiz
         button.Activated:Connect(function()
             local url = SCRIPTS[name]
             if not url then
-                warn("Herobrine Hub: нет ссылки для кнопки '" .. name .. "'")
+                warn("Herobrine Hub: no link for button '" .. name .. "'")
                 return
             end
 
@@ -335,16 +327,14 @@ local function createButtonList(frameName, names, buttonHeight, spacing, textSiz
     end
 end
 
--- HUB BUTTONS
 local function createHubButtons()
     createButtonList("HubScroll", {
         "Herobrine tiger",
-        "Herobrine ghost",
-        "Herobrine шашлык"
-    }, 30, 7, 12)
+        "Herobrine Synaps",
+        "Herobrine Shashlik"
+    }, 22, 4, 10)
 end
 
--- SCRIPTS BUTTONS
 local function createScriptsButtons()
     createButtonList("ScriptsScroll", {
         "Herobrine Esp",
@@ -355,18 +345,16 @@ local function createScriptsButtons()
         "Herobrine Scp",
         "Herobrine vanish",
         "Herobrine Dex"
-    }, 27, 6, 11)
+    }, 20, 4, 10)
 end
 
--- ADMIN BUTTONS
 local function createAdminButtons()
     createButtonList("AdminScroll", {
         "Herobrine Yield",
         "Herobrine Namls"
-    }, 30, 7, 11)
+    }, 22, 4, 10)
 end
 
--- TOOLS BUTTONS
 local function createToolsTab()
     createButtonList("ToolsScroll", {
         "Herobrine Tp",
@@ -374,10 +362,17 @@ local function createToolsTab()
         "Herobrine R6",
         "Herobrine R15",
         "Herobrine Btl"
-    }, 30, 7, 11)
+    }, 22, 4, 10)
 end
 
--- MUSIC TAB (по ID аудио из Roblox)
+local function createGamesTab()
+    createButtonList("GamesScroll", {
+        "Herobrine Brock",
+        "Herobrine ftap",
+        "Herobrine Guess"
+    }, 22, 4, 10)
+end
+
 local currentSound = nil
 
 local function stopMusic()
@@ -400,46 +395,46 @@ local function createMusicTab()
     scroll.ZIndex = 3
     scroll.Parent = content
 
-
     local layout = Instance.new("UIListLayout")
-    layout.Padding = UDim.new(0, 6)
+    layout.Padding = UDim.new(0, 4)
     layout.SortOrder = Enum.SortOrder.LayoutOrder
     layout.Parent = scroll
 
-    -- СПИСОК ТРЕКОВ: {название, ID}. Добавляй новые строки сюда
     local SONGS = {
         {"AB4T", "17422173467"},
         {"Alanwaad", "17422074849"},
         {"Back & Front", "14145627474"},
+        {"Doradura Remix", "98562734934611"},
+        {"Kalinka", "1845924062"},
     }
 
     local idRow = Instance.new("Frame")
-    idRow.Size = UDim2.new(1, -10, 0, 30)
+    idRow.Size = UDim2.new(1, -8, 0, 22)
     idRow.BackgroundTransparency = 1
     idRow.LayoutOrder = 0
     idRow.ZIndex = 4
     idRow.Parent = scroll
 
     local idBox = Instance.new("TextBox")
-    idBox.Size = UDim2.new(1, -34, 1, 0)
+    idBox.Size = UDim2.new(1, -26, 1, 0)
     idBox.PlaceholderText = "Audio ID"
     idBox.PlaceholderColor3 = Color3.fromRGB(190, 190, 190)
     idBox.Text = ""
     idBox.ClearTextOnFocus = false
-    idBox.TextSize = 12
+    idBox.TextSize = 10
     idBox.Parent = idRow
     styleButton(idBox)
 
     local arrowButton = Instance.new("TextButton")
-    arrowButton.Size = UDim2.new(0, 30, 1, 0)
-    arrowButton.Position = UDim2.new(1, -30, 0, 0)
-    arrowButton.Text = "▼"
-    arrowButton.TextSize = 12
+    arrowButton.Size = UDim2.new(0, 22, 1, 0)
+    arrowButton.Position = UDim2.new(1, -22, 0, 0)
+    arrowButton.Text = "v"
+    arrowButton.TextSize = 10
     arrowButton.Parent = idRow
     styleButton(arrowButton)
 
     local songList = Instance.new("Frame")
-    songList.Size = UDim2.new(1, -10, 0, 0)
+    songList.Size = UDim2.new(1, -8, 0, 0)
     songList.AutomaticSize = Enum.AutomaticSize.Y
     songList.BackgroundTransparency = 1
     songList.LayoutOrder = 1
@@ -448,16 +443,16 @@ local function createMusicTab()
     songList.Parent = scroll
 
     local songLayout = Instance.new("UIListLayout")
-    songLayout.Padding = UDim.new(0, 4)
+    songLayout.Padding = UDim.new(0, 3)
     songLayout.SortOrder = Enum.SortOrder.LayoutOrder
     songLayout.Parent = songList
 
     for index, song in ipairs(SONGS) do
         local songButton = Instance.new("TextButton")
-        songButton.Size = UDim2.new(1, 0, 0, 24)
+        songButton.Size = UDim2.new(1, 0, 0, 18)
         songButton.LayoutOrder = index
         songButton.Text = song[1]
-        songButton.TextSize = 10
+        songButton.TextSize = 9
         songButton.TextTruncate = Enum.TextTruncate.AtEnd
         songButton.Parent = songList
         styleButton(songButton)
@@ -465,38 +460,38 @@ local function createMusicTab()
         songButton.Activated:Connect(function()
             idBox.Text = song[2]
             songList.Visible = false
-            arrowButton.Text = "▼"
+            arrowButton.Text = "v"
         end)
     end
 
     arrowButton.Activated:Connect(function()
         songList.Visible = not songList.Visible
-        arrowButton.Text = songList.Visible and "▲" or "▼"
+        arrowButton.Text = songList.Visible and "^" or "v"
     end)
 
     local playButton = Instance.new("TextButton")
-    playButton.Size = UDim2.new(1, -10, 0, 30)
+    playButton.Size = UDim2.new(1, -8, 0, 22)
     playButton.LayoutOrder = 2
     playButton.Text = "PLAY"
-    playButton.TextSize = 12
+    playButton.TextSize = 10
     playButton.Parent = scroll
     styleButton(playButton)
 
     local stopButton = Instance.new("TextButton")
-    stopButton.Size = UDim2.new(1, -10, 0, 30)
+    stopButton.Size = UDim2.new(1, -8, 0, 22)
     stopButton.LayoutOrder = 3
     stopButton.Text = "STOP"
-    stopButton.TextSize = 12
+    stopButton.TextSize = 10
     stopButton.Parent = scroll
     styleButton(stopButton)
 
     local statusLabel = Instance.new("TextLabel")
-    statusLabel.Size = UDim2.new(1, -10, 0, 20)
+    statusLabel.Size = UDim2.new(1, -8, 0, 14)
     statusLabel.LayoutOrder = 4
     statusLabel.BackgroundTransparency = 1
     statusLabel.Text = "Ready"
     statusLabel.TextColor3 = WHITE
-    statusLabel.TextSize = 10
+    statusLabel.TextSize = 9
     statusLabel.Font = Enum.Font.Gotham
     statusLabel.ZIndex = 4
     statusLabel.Parent = scroll
@@ -543,7 +538,6 @@ local function createMusicTab()
     end)
 end
 
--- SHOW TAB
 local function showTab(name)
     homeScroll.Visible = name == "Home"
 
@@ -561,6 +555,8 @@ local function showTab(name)
         createAdminButtons()
     elseif name == "Tools" then
         createToolsTab()
+    elseif name == "Games" then
+        createGamesTab()
     elseif name == "Music" then
         createMusicTab()
     elseif name == "Home" then
@@ -568,12 +564,11 @@ local function showTab(name)
     end
 end
 
--- CREATE TABS
 local function createTab(name)
     local button = Instance.new("TextButton")
-    button.Size = UDim2.new(1, -8, 0, 26)
+    button.Size = UDim2.new(1, -6, 0, 19)
     button.Text = name
-    button.TextSize = 13
+    button.TextSize = 10
     button.Parent = tabs
 
     styleButton(button)
@@ -588,13 +583,13 @@ createTab("Hub")
 createTab("Admin")
 createTab("Scripts")
 createTab("Tools")
+createTab("Games")
 createTab("Music")
 
--- FLOATING IMAGE BUTTON
 local toggleButton = Instance.new("ImageButton")
 toggleButton.Name = "H"
-toggleButton.Size = UDim2.new(0, 48, 0, 48)
-toggleButton.Position = UDim2.new(0.5, -24, 0.02, 0)
+toggleButton.Size = UDim2.new(0, 36, 0, 36)
+toggleButton.Position = UDim2.new(0.5, -18, 0.02, 0)
 toggleButton.Image = IMAGE_ID
 toggleButton.ImageTransparency = 0
 toggleButton.ScaleType = Enum.ScaleType.Crop
@@ -606,7 +601,7 @@ toggleButton.ZIndex = 10
 toggleButton.Parent = screenGui
 
 local toggleCorner = Instance.new("UICorner")
-toggleCorner.CornerRadius = UDim.new(0, 10)
+toggleCorner.CornerRadius = UDim.new(0, 0)
 toggleCorner.Parent = toggleButton
 
 local toggleStroke = Instance.new("UIStroke")
@@ -615,7 +610,6 @@ toggleStroke.Thickness = 1.5
 toggleStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 toggleStroke.Parent = toggleButton
 
--- DRAG IMAGE BUTTON
 toggleButton.Active = true
 toggleButton.Draggable = true
 
@@ -630,7 +624,6 @@ toggleButton.InputBegan:Connect(function(input)
     end
 end)
 
--- тап = палец отпущен, а кнопка почти не сдвинулась (Draggable мог её уже утащить)
 UserInputService.InputEnded:Connect(function(input)
     if input == pressInput then
         pressInput = nil
@@ -640,5 +633,4 @@ UserInputService.InputEnded:Connect(function(input)
     end
 end)
 
--- START
 showTab("Home")
