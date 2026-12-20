@@ -65,7 +65,9 @@ local SCRIPTS = {
     ["Herobrine Brock"] = 'https://raw.githubusercontent.com/TheDarkoneMarcillisePex/Other-Scripts/main/Brook%20Haven%20Gui',
     ["Herobrine ftap"] = "https://raw.githubusercontent.com/Bruhiscrazy/codespaces-blank/refs/heads/main/FTAPadminwatch.lua",
     ["Herobrine Guess"] = "https://scriptblox.com/raw/Guess-the-Slapper-KEYLESS-OP-GUI-230498",
-
+    ["Herobrine Ftp2"] = "https://pastefy.app/G4STNv4T/raw",
+    ["Herobrine Muscl"] = "https://rawscripts.net/raw/Muscle-Legends-UPDATE-4EAS-225553",
+    ["Herobrine Grow"] = "https://moondiety.com/loader",
 }
 
 local screenGui = Instance.new("ScreenGui")
@@ -369,7 +371,10 @@ local function createGamesTab()
     createButtonList("GamesScroll", {
         "Herobrine Brock",
         "Herobrine ftap",
-        "Herobrine Guess"
+        "Herobrine Guess",
+        "Herobrine Ftp2",
+        "Herobrine Muscl",
+        "Herobrine Grow",
     }, 22, 4, 10)
 end
 
