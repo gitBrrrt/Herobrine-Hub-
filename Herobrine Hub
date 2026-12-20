@@ -543,8 +543,399 @@ local function createMusicTab()
     end)
 end
 
+-- Executors: command engine
+local CMD_URLS = {
+    [";tptool"] = "https://raw.githubusercontent.com/sovetskii-shashlik/Tptool/refs/heads/main/Tptool",
+    [";jerk"] = "https://pastefy.app/wa3v2Vgm/raw",
+    [";synapse"] = "https://raw.githubusercontent.com/sovetskii-shashlik/Synapse-x/refs/heads/main/Synapse%20x",
+    [";saveexec"] = "https://github.com/sovetskii-shashlik/Test/raw/main/SaveExec.lua",
+    [";looper"] = "https://github.com/sovetskii-shashlik/Test/raw/main/CodeLooper.lua",
+    [";antierr"] = "https://github.com/sovetskii-shashlik/Test/raw/main/AntiErr.lua",
+    [";guneditor"] = "https://github.com/sovetskii-shashlik/Test/raw/main/gun_settings",
+    [";HDAcmdbar"] = "https://github.com/sovetskii-shashlik/Test/raw/main/HDAdminCMDBAR",
+    [";slock"] = "https://github.com/sovetskii-shashlik/Test/raw/main/ShiftLock",
+    [";cspy"] = "https://raw.githubusercontent.com/Dan41/Roblox-Scripts/refs/heads/main/CHAT%20SPY%20-%202025/ChatSpy2025.lua",
+    [";harked"] = "https://raw.githubusercontent.com/JxcExploit/Harkedv2-script/main/Leaked-v2hardked",
+    [";comet"] = "https://raw.githubusercontent.com/FilteringEnabled/FE/main/Comet",
+    [";dhex"] = "https://github.com/sovetskii-shashlik/Destructed-hex/raw/refs/heads/main/Destructed%20hex%20gui",
+    [";straw"] = "https://github.com/C-Dr1ve/Strawberry/raw/refs/heads/main/Scanner_Source/V3.00.lua",
+    [";fc4"] = "https://pastebin.com/raw/H3281zhD",
+    [";r15anims"] = "https://raw.githubusercontent.com/7yd7/Hub/refs/heads/Branch/GUIS/Emotes.lua",
+    [";aimbot"] = "https://github.com/sovetskii-shashlik/Test/raw/main/ArceusAim.lua",
+    [";aimlock"] = "https://glot.io/snippets/h91wfidbpz/raw/aimlock.lua",
+    [";dex"] = "https://raw.githubusercontent.com/infyiff/backup/main/dex.lua",
+    [";darkdex"] = "https://raw.githubusercontent.com/Babyhamsta/RBLX_Scripts/main/Universal/BypassedDarkDexV3.lua",
+    [";dex++"] = "https://github.com/sovetskii-shashlik/Test/raw/refs/heads/main/out.lua",
+    [";cobalt"] = "https://github.com/sovetskii-shashlik/Test/raw/main/cobalt.lua",
+    [";tlp"] = "https://github.com/sovetskii-shashlik/Test/raw/main/TheLastPath.lua",
+    [";sspym2"] = "https://github.com/caomod2077/Script/raw/main/RemoteSpy-V2.lua.txt?ysclid=mi9m0t96c728523456",
+    [";sspym3"] = "https://github.com/Footagesus/random-scripts/raw/main/RedZHub%2FMobileSpy.lua",
+    [";sspym4"] = "https://github.com/kuro5222/Kuro/raw/refs%2Fheads%2Fmain/RSpy.txt",
+    [";sspy"] = "https://github.com/exxtremestuffs/SimpleSpySource/raw/master/SimpleSpy.lua",
+    [";sspyV3"] = "https://raw.githubusercontent.com/infyiff/backup/main/SimpleSpyV3/main.lua",
+    [";rspy"] = "https://github.com/exxtremestuffs/SimpleSpySource/raw/master/SimpleSpy.lua",
+    [";hydroxide"] = "https://github.com/sovetskii-shashlik/Test/raw/main/hydroxide.lua",
+    [";silentspy"] = "https://raw.githubusercontent.com/FryzerHub/Biggestscript/refs/heads/main/SilentSpy",
+    [";knpc2"] = "https://github.com/sovetskii-shashlik/Test/raw/main/KillNPC.lua",
+    [";OCDtool"] = "https://github.com/sovetskii-shashlik/Test/raw/main/OCDT.lua",
+    [";esp"] = "https://github.com/sovetskii-shashlik/Test/raw/main/esp.lua",
+    [";hitbox"] = "https://raw.githubusercontent.com/hm5650/Hitblox/refs/heads/main/Hitblox",
+    [";cvb"] = "https://github.com/sovetskii-shashlik/Test/raw/main/cvb.lua",
+    [";ska"] = "https://raw.githubusercontent.com/hm5650/InstantKillig/refs/heads/main/Coolkillguithingy",
+    [";reach"] = "https://raw.githubusercontent.com/wuxuin/Reach-sword/refs/heads/main/Reach%20sword",
+    [";reach2"] = "https://github.com/sovetskii-shashlik/Test/raw/main/reach.lua",
+    [";reach3"] = "https://github.com/sovetskii-shashlik/Test/raw/main/ReachSwordNew.lua",
+    [";reach4"] = "https://pastebin.com/raw/CCh9W9Tt",
+    [";cfling"] = "https://github.com/sovetskii-shashlik/Test/raw/main/cfling.lua",
+    [";finger"] = "https://gitlab.com/sovetskii-shashlik/fingerguiv3/-/raw/main/FingerGuiV3.lua",
+    [";finger2"] = "https://raw.githubusercontent.com/ChomikDev/ShitScripts/refs/heads/main/Finger%20FE.lua",
+    [";spdmtr"] = "https://pastebin.com/raw/WYi7Bm8u",
+    [";fly2"] = "https://github.com/sovetskii-shashlik/Test/raw/main/FlyGui",
+    [";invis3"] = "https://raw.githubusercontent.com/hm5650/Invis/refs/heads/main/Invistoggle",
+    [";fling"] = "https://github.com/sovetskii-shashlik/Test/raw/main/FlingGui",
+    [";ngp"] = "https://raw.githubusercontent.com/hm5650/Gravity-inverter/refs/heads/main/GI",
+    [";rkt"] = "https://raw.githubusercontent.com/sovetskii-shashlik/RTT-Tool/main/RKT%20Tool",
+    [";radar"] = "https://github.com/sovetskii-shashlik/Test/raw/main/radar.lua",
+    [";bp5"] = "https://github.com/sovetskii-shashlik/Test/raw/main/Shashlik%20Bring%20Parts%20V2",
+    [";bp6"] = "https://github.com/sovetskii-shashlik/Test/raw/main/AKBringPartsOld",
+    [";bp7"] = "https://pastebin.com/raw/bbBracWG",
+    [";bp8"] = "https://github.com/sovetskii-shashlik/Test/raw/main/Hurricane.lua",
+    [";bp9"] = "https://github.com/sovetskii-shashlik/Test/raw/main/AKBringPartsNew",
+    [";synapse2"] = "https://raw.githubusercontent.com/AZYsGithub/Chillz-s-scripts/main/Synapse-X-Remake.lua",
+    [";krnl"] = "https://raw.githubusercontent.com/AZYsGithub/Chillz-s-scripts/refs/heads/main/KRNL%20UI%20Remake.lua",
+    [";mvtool"] = "https://pastefy.app/Vcuyg09O/raw",
+    [";krnl2"] = "https://raw.githubusercontent.com/wtfplayer/redemption/main/krnlnoui.lua",
+    [";krnlk"] = "https://pastebin.com/raw/DfjrwJie",
+    [";akp3"] = "https://pastebin.com/raw/DfjrwJie",
+    [";rtt"] = "https://raw.githubusercontent.com/sovetskii-shashlik/RTT-Tool/refs/heads/main/RTT%20Tool",
+    [";bhtool"] = "https://raw.githubusercontent.com/sovetskii-shashlik/Blackhole/refs/heads/main/Blackhole",
+    [";bypass"] = "https://raw.githubusercontent.com/m1kp0/universal_scripts/refs/heads/main/chat_bypass.lua",
+    [";keyb2"] = "https://github.com/ltseverydayyou/uuuuuuu/raw/refs/heads/main/VirtualKeyboard.lua",
+    [";na3"] = "https://github.com/ltseverydayyou/Nameless-Admin/raw/refs/heads/main/Source.lua",
+    [";backpack"] = "https://raw.githubusercontent.com/ltseverydayyou/uuuuuuu/refs/heads/main/mobileBACKPACK.lua",
+    [";backpack2"] = "https://glot.io/snippets/h9u1v79k2y/raw/CusInv.lua",
+    [";acl"] = "https://raw.githubusercontent.com/AnthonyIsntHere/anthonysrepository/main/scripts/AntiChatLogger.lua",
+    [";srp4"] = "https://raw.githubusercontent.com/sovetskii-shashlik/Avtor-ring-parts-Updated/refs/heads/main/Avtor%20ring%20parts",
+    [";qcmd"] = "https://gist.github.com/someunknowndude/38cecea5be9d75cb743eac8b1eaf6758/raw",
+    [";knpc"] = "https://pastebin.com/raw/DcSXwXqC",
+    [";grtool"] = "https://raw.githubusercontent.com/sovetskii-shashlik/GrabTool/refs/heads/main/GrabToolFix",
+    [";gripfling"] = "https://paste.myconan.net/646147.txt",
+    [";wapr6"] = "https://github.com/sovetskii-shashlik/Test/raw/main/WarAnimPackrR6.lua",
+    [";eclo"] = "https://github.com/sovetskii-shashlik/Test/raw/main/EchoLocator.lua",
+    [";SAimbot"] = "https://github.com/sovetskii-shashlik/Test/raw/main/ShashlikAim.lua",
+    [";srp2"] = "https://rawscripts.net/raw/Universal-Script-Open-Source-Ring-Parts-26702",
+    [";toolgui"] = "https://pastebin.com/raw/ZvstfPXM",
+    [";srp3"] = "https://raw.githubusercontent.com/sovetskii-shashlik/Super-ring-parts-without-massage/refs/heads/main/Super%20ring%20parts",
+    [";hth"] = "https://pastefy.app/tI5b3OVD/raw",
+    [";bp4"] = "https://github.com/sovetskii-shashlik/Test/raw/main/Shashlik%20Bring%20Parts%20V1",
+    [";bp10"] = "https://github.com/sovetskii-shashlik/Test/raw/main/NewBringParts.lua",
+    [";bp11"] = "https://raw.githubusercontent.com/hm5650/BringParts/refs/heads/main/BringParts.lua",
+    [";rc7"] = "https://raw.githubusercontent.com/FilteringEnabled/FE/main/rc7",
+    [";search"] = "https://raw.githubusercontent.com/AZYsGithub/chillz-workshop/main/ScriptSearcher",
+    [";crouch"] = "https://pastebin.com/raw/sebBaBWi",
+    [";rp2"] = "https://pastefy.app/hdd1kF9c/raw",
+    [";zomb"] = "https://pastefy.app/w7KnPY70/raw",
+    [";rp"] = "https://raw.githubusercontent.com/sovetskii-shashlik/Ritual-parts/refs/heads/main/Ritual%20parts%20without%20message",
+    [";wibtt"] = "https://raw.githubusercontent.com/BaconBossScript/Crazy/main/Crazy",
+    [";keyb"] = "https://pastefy.app/Te4dwSw2/raw",
+    [";roa"] = "https://raw.githubusercontent.com/randomstring0/new/refs/heads/main/cmd.lua",
+    [";fly"] = "https://pastefy.app/M0N30XXG/raw",
+    [";srp"] = "https://rawscripts.net/raw/Universal-Script-SUPER-RING-PARTS-V3-WITH-NO-MESSAGE-26385",
+    [";fc1"] = "https://pastefy.app/9CDN9Kaj/raw",
+    [";fc2"] = "https://raw.githubusercontent.com/zephyr10101/CameraSpy/main/Script",
+    [";fc3"] = "https://raw.githubusercontent.com/GhostPlayer352/Test4/main/Freecam",
+    [";sfly"] = "https://glot.io/snippets/h8id91ebrx/raw/supermanfly.lua",
+    [";sfly2"] = "https://github.com/sovetskii-shashlik/Test/raw/main/sfly.lua",
+    [";tfling"] = "https://pastebin.com/raw/rfKaavP3",
+    [";tfling2"] = "https://pastebin.com/raw/TXMNj1yy",
+    [";conchat"] = "https://github.com/sovetskii-shashlik/FE-console-typer/raw/main/chat.lua",
+    [";avtor"] = "https://raw.githubusercontent.com/Avtor1zaTion/Avtor/main/AvtorHub",
+    [";gh"] = "https://raw.githubusercontent.com/GhostPlayer352/Test4/main/GhostHub",
+    [";keyb3"] = "https://raw.githubusercontent.com/Xxtan31/Ata/main/deltakeyboardcrack.txt",
+    [";keyb4"] = "https://raw.githubusercontent.com/advxzivhsjjdhxhsidifvsh/mobkeyboard/main/main.txt",
+    [";na2"] = "https://scriptblox.com/raw/Universal-Script-Nameless-admin-14114",
+    [";tictactoe"] = "https://raw.githubusercontent.com/GhostPlayer352/Test4/refs/heads/main/Tic%20Tac%20Toe",
+    [";inf"] = "https://github.com/mxsynry/infiniteyield-reborn/raw/refs/heads/master/source",
+    [";na1"] = "https://github.com/Silly-Exploiter/NamedAdmin/raw/refs/heads/main/Script",
+    [";le"] = "https://raw.githubusercontent.com/sovetskii-shashlik/Lelele-bypasser/refs/heads/main/LeLeBypasser.txt",
+    [";bp1"] = "https://raw.githubusercontent.com/Bac0nHck/Scripts/main/BringFlingPlayers",
+    [";bp2"] = "https://github.com/sovetskii-shashlik/Test/raw/main/BetterBringParts",
+    [";bp3"] = "https://raw.githubusercontent.com/GoofyBlox/GoofyZ/refs/heads/main/Best/VorteX.lua",
+    [";tel1"] = "https://rawscripts.net/raw/a-literal-baseplate.-FE-Telekinesis-15523",
+    [";tel2"] = "https://raw.githubusercontent.com/randomstring0/Qwerty/refs/heads/main/qwerty11.lua",
+    [";punch"] = "https://github.com/sovetskii-shashlik/Test/raw/main/PunchFling",
+    [";akp1"] = "https://raw.githubusercontent.com/zephyr10101/ignore-touchinterests/main/main",
+    [";akp2"] = "https://raw.githubusercontent.com/sovetskii-shashlik/Anti-kill-parts-updated-/refs/heads/main/Anti%20kill%20parts%20by%20Zephyr",
+    [";tel3"] = "https://raw.githubusercontent.com/sakupenXD/SakupScripts/main/Telekinesis",
+    [";invis"] = "https://pastebin.com/raw/3Rnd9rHf",
+    [";cunc"] = "https://glot.io/snippets/h4d9a8gprw/raw/main.lua",
+    [";invis2"] = "https://raw.githubusercontent.com/CloudHub111/Scripts/refs/heads/main/Fe%20Invisible%20Beta",
+    [";krunox"] = "https://github.com/sovetskii-shashlik/Test/raw/main/eaakrun",
+    [";glios"] = "https://glot.io/snippets/gua2ntmbdm/raw/main.lua",
+}
+
+local CMD_ARGS = {
+    [";rp2"] = "T.me/AvtorScripts",
+}
+
+local CMD_LIST = {}
+local CMD_LOWER = {}
+for name in pairs(CMD_URLS) do
+    table.insert(CMD_LIST, name)
+    CMD_LOWER[name:lower()] = name
+end
+for _, name in ipairs({";cmds", ";prox", ";jerk"}) do
+    table.insert(CMD_LIST, name)
+    CMD_LOWER[name:lower()] = name
+end
+table.sort(CMD_LIST)
+
+local function runUrl(url, arg)
+    local fn = loadstring(game:HttpGet(url))
+    if not fn then error("loadstring failed") end
+    return fn(arg)
+end
+
+local function runCommand(name)
+    if name == ";prox" then
+        for _, v in ipairs(workspace:GetDescendants()) do
+            if v:IsA("ProximityPrompt") then
+                v.HoldDuration = 0
+            end
+        end
+    elseif name == ";jerk" then
+        local humanoid = player.Character and player.Character:FindFirstChildOfClass("Humanoid")
+        if humanoid and humanoid.RigType == Enum.HumanoidRigType.R6 then
+            runUrl(SCRIPTS["Herobrine R6"])
+        else
+            runUrl(SCRIPTS["Herobrine R15"])
+        end
+    elseif name == ";glios" then
+        pcall(function() writefile(".nonecing", "white") end)
+        runUrl(CMD_URLS[name])
+    else
+        runUrl(CMD_URLS[name], CMD_ARGS[name])
+    end
+end
+
+local cmdWindow = nil
+
+local function createExecutorsTab()
+    local frame = Instance.new("Frame")
+    frame.Name = "ExecutorsFrame"
+    frame.Size = UDim2.new(1, 0, 1, 0)
+    frame.BackgroundTransparency = 1
+    frame.ZIndex = 3
+    frame.Parent = content
+
+    local codeBox = Instance.new("TextBox")
+    codeBox.Size = UDim2.new(1, -8, 0, 50)
+    codeBox.Position = UDim2.new(0, 0, 0, 0)
+    codeBox.PlaceholderText = ";cmds or paste script..."
+    codeBox.PlaceholderColor3 = Color3.fromRGB(190, 190, 190)
+    codeBox.Text = ""
+    codeBox.ClearTextOnFocus = false
+    codeBox.MultiLine = true
+    codeBox.TextWrapped = false
+    codeBox.TextXAlignment = Enum.TextXAlignment.Left
+    codeBox.TextYAlignment = Enum.TextYAlignment.Top
+    codeBox.TextSize = 9
+    codeBox.Font = Enum.Font.Code
+    codeBox.ClipsDescendants = true
+    codeBox.Parent = frame
+    styleButton(codeBox)
+
+    local executeButton = Instance.new("TextButton")
+    executeButton.Size = UDim2.new(0.5, -6, 0, 18)
+    executeButton.Position = UDim2.new(0, 0, 0, 54)
+    executeButton.Text = "EXECUTE"
+    executeButton.TextSize = 9
+    executeButton.Parent = frame
+    styleButton(executeButton)
+
+    local clearButton = Instance.new("TextButton")
+    clearButton.Size = UDim2.new(0.5, -6, 0, 18)
+    clearButton.Position = UDim2.new(0.5, -2, 0, 54)
+    clearButton.Text = "CLEAR"
+    clearButton.TextSize = 9
+    clearButton.Parent = frame
+    styleButton(clearButton)
+
+    local cmdsButton = Instance.new("TextButton")
+    cmdsButton.Size = UDim2.new(1, -8, 0, 18)
+    cmdsButton.Position = UDim2.new(0, 0, 0, 75)
+    cmdsButton.Text = "CMDS"
+    cmdsButton.TextSize = 9
+    cmdsButton.Parent = frame
+    styleButton(cmdsButton)
+
+    local statusLabel = Instance.new("TextLabel")
+    statusLabel.Size = UDim2.new(1, -8, 0, 12)
+    statusLabel.Position = UDim2.new(0, 0, 0, 95)
+    statusLabel.BackgroundTransparency = 1
+    statusLabel.Text = "Ready"
+    statusLabel.TextColor3 = WHITE
+    statusLabel.TextSize = 9
+    statusLabel.Font = Enum.Font.Gotham
+    statusLabel.TextTruncate = Enum.TextTruncate.AtEnd
+    statusLabel.ZIndex = 4
+    statusLabel.Parent = frame
+
+    local function showCommands()
+        if cmdWindow then
+            cmdWindow:Destroy()
+            cmdWindow = nil
+        end
+
+        local win = Instance.new("Frame")
+        win.Name = "CommandsWindow"
+        win.Size = UDim2.new(0, 220, 0, 240)
+        win.Position = UDim2.new(0.5, -110, 0.5, -120)
+        win.BackgroundColor3 = PURPLE
+        win.BackgroundTransparency = 0.1
+        win.BorderSizePixel = 0
+        win.ZIndex = 20
+        win.Active = true
+        win.Draggable = true
+        win.Parent = screenGui
+        cmdWindow = win
+
+        local winStroke = Instance.new("UIStroke")
+        winStroke.Color = WHITE
+        winStroke.Thickness = 1.5
+        winStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+        winStroke.Parent = win
+
+        local winTitle = Instance.new("TextLabel")
+        winTitle.Size = UDim2.new(1, -30, 0, 26)
+        winTitle.Position = UDim2.new(0, 8, 0, 0)
+        winTitle.BackgroundTransparency = 1
+        winTitle.Text = "Commands (" .. #CMD_LIST .. ")"
+        winTitle.TextColor3 = WHITE
+        winTitle.TextSize = 12
+        winTitle.Font = Enum.Font.GothamBold
+        winTitle.TextXAlignment = Enum.TextXAlignment.Left
+        winTitle.ZIndex = 22
+        winTitle.Parent = win
+
+        local closeBtn = Instance.new("TextButton")
+        closeBtn.Size = UDim2.new(0, 22, 0, 20)
+        closeBtn.Position = UDim2.new(1, -25, 0, 3)
+        closeBtn.Text = "X"
+        closeBtn.TextSize = 10
+        closeBtn.Parent = win
+        styleButton(closeBtn)
+        closeBtn.ZIndex = 22
+
+        local list = Instance.new("ScrollingFrame")
+        list.Size = UDim2.new(1, -10, 1, -34)
+        list.Position = UDim2.new(0, 5, 0, 29)
+        list.BackgroundTransparency = 1
+        list.BorderSizePixel = 0
+        list.ScrollBarThickness = 4
+        list.AutomaticCanvasSize = Enum.AutomaticSize.Y
+        list.CanvasSize = UDim2.new(0, 0, 0, 0)
+        list.ScrollingDirection = Enum.ScrollingDirection.Y
+        list.ZIndex = 21
+        list.Parent = win
+
+        local listLayout = Instance.new("UIListLayout")
+        listLayout.Padding = UDim.new(0, 2)
+        listLayout.SortOrder = Enum.SortOrder.LayoutOrder
+        listLayout.Parent = list
+
+        for index, name in ipairs(CMD_LIST) do
+            local item = Instance.new("TextButton")
+            item.Size = UDim2.new(1, -8, 0, 18)
+            item.LayoutOrder = index
+            item.Text = name
+            item.TextSize = 10
+            item.TextXAlignment = Enum.TextXAlignment.Left
+            item.Parent = list
+            styleButton(item)
+            item.ZIndex = 22
+
+            local pad = Instance.new("UIPadding")
+            pad.PaddingLeft = UDim.new(0, 6)
+            pad.Parent = item
+
+            item.Activated:Connect(function()
+                codeBox.Text = name
+                statusLabel.Text = name
+                if cmdWindow then
+                    cmdWindow:Destroy()
+                    cmdWindow = nil
+                end
+            end)
+        end
+
+        closeBtn.Activated:Connect(function()
+            if cmdWindow then
+                cmdWindow:Destroy()
+                cmdWindow = nil
+            end
+        end)
+    end
+
+    executeButton.Activated:Connect(function()
+        local code = codeBox.Text
+        local trimmed = code:match("^%s*(.-)%s*$")
+        if trimmed == "" then
+            statusLabel.Text = "Empty"
+            return
+        end
+
+        local cmd = CMD_LOWER[trimmed:lower()]
+        if cmd then
+            if cmd == ";cmds" then
+                showCommands()
+                return
+            end
+
+            statusLabel.Text = "Running " .. cmd
+            task.spawn(function()
+                local ok, err = pcall(runCommand, cmd)
+                if ok then
+                    statusLabel.Text = "Done " .. cmd
+                else
+                    statusLabel.Text = "Error: " .. tostring(err)
+                    warn("Herobrine Hub: " .. tostring(err))
+                end
+            end)
+            return
+        end
+
+        local fn, compileErr = loadstring(code)
+        if not fn then
+            statusLabel.Text = "Error: " .. tostring(compileErr)
+            warn("Herobrine Hub: " .. tostring(compileErr))
+            return
+        end
+
+        local ok, err = pcall(fn)
+        if ok then
+            statusLabel.Text = "Executed"
+        else
+            statusLabel.Text = "Error: " .. tostring(err)
+            warn("Herobrine Hub: " .. tostring(err))
+        end
+    end)
+
+    clearButton.Activated:Connect(function()
+        codeBox.Text = ""
+        statusLabel.Text = "Cleared"
+    end)
+
+    cmdsButton.Activated:Connect(showCommands)
+end
+
 local function showTab(name)
     homeScroll.Visible = name == "Home"
+
+    if cmdWindow then
+        cmdWindow:Destroy()
+        cmdWindow = nil
+    end
 
     for _, child in ipairs(content:GetChildren()) do
         if child ~= homeScroll then
@@ -564,6 +955,8 @@ local function showTab(name)
         createGamesTab()
     elseif name == "Music" then
         createMusicTab()
+    elseif name == "Executors" then
+        createExecutorsTab()
     elseif name == "Home" then
         updateHomeInfo()
     end
@@ -590,6 +983,7 @@ createTab("Scripts")
 createTab("Tools")
 createTab("Games")
 createTab("Music")
+createTab("Executors")
 
 local toggleButton = Instance.new("ImageButton")
 toggleButton.Name = "H"
