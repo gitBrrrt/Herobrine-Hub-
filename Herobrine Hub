@@ -678,9 +678,249 @@ local CMD_ARGS = {
     [";rp2"] = "T.me/AvtorScripts",
 }
 
+local CMD_INLINE = {
+    [";Atpick"] = [==[
+-- Herobrine Auto Pickup
+-- Подбирает предметы рядом с тобой автоматически:
+--   Tool в мире (через касание), ProximityPrompt (кнопка E), ClickDetector.
+
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local UserInputService = game:GetService("UserInputService")
+
+local player = Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+
+local RANGE = 15          -- радиус подбора в студах
+local INTERVAL = 0.15     -- как часто проверять (сек)
+local COOLDOWN = 0.6      -- пауза на один и тот же предмет (сек)
+local enabled = false
+local screenGui
+
+local WHITE = Color3.fromRGB(255, 255, 255)
+local PURPLE = Color3.fromRGB(35, 15, 55)
+
+local old = playerGui:FindFirstChild("HerobrineAutoPickup")
+if old then old:Destroy() end
+
+-- отслеживаемые объекты
+local prompts, tools, detectors = {}, {}, {}
+local lastUsed = setmetatable({}, {__mode = "k"})
+
+local function track(obj)
+    if obj:IsA("ProximityPrompt") then
+        prompts[obj] = true
+    elseif obj:IsA("ClickDetector") then
+        detectors[obj] = true
+    elseif obj:IsA("Tool") then
+        tools[obj] = true
+    end
+end
+
+local function untrack(obj)
+    prompts[obj] = nil
+    detectors[obj] = nil
+    tools[obj] = nil
+end
+
+task.spawn(function()
+    local count = 0
+    for _, obj in ipairs(workspace:GetDescendants()) do
+        track(obj)
+        count = count + 1
+        if count % 500 == 0 then task.wait() end
+    end
+end)
+
+workspace.DescendantAdded:Connect(track)
+workspace.DescendantRemoving:Connect(untrack)
+
+local function getRoot()
+    local char = player.Character
+    return char and char:FindFirstChild("HumanoidRootPart")
+end
+
+local function partOf(obj)
+    local parent = obj.Parent
+    if not parent then return nil end
+    if parent:IsA("BasePart") then return parent end
+    if parent:IsA("Attachment") then return parent.Parent end
+    if parent:IsA("Model") then return parent.PrimaryPart or parent:FindFirstChildWhichIsA("BasePart", true) end
+    return nil
+end
+
+local function ready(obj, now)
+    local last = lastUsed[obj]
+    if last and now - last < COOLDOWN then return false end
+    lastUsed[obj] = now
+    return true
+end
+
+local function step()
+    local root = getRoot()
+    if not root then return end
+    local pos = root.Position
+    local now = os.clock()
+
+    if fireproximityprompt then
+        for prompt in pairs(prompts) do
+            if prompt.Enabled then
+                local part = partOf(prompt)
+                if part then
+                    local limit = math.min(RANGE, prompt.MaxActivationDistance + 5)
+                    if (part.Position - pos).Magnitude <= limit and ready(prompt, now) then
+                        pcall(function()
+                            prompt.HoldDuration = 0
+                            fireproximityprompt(prompt)
+                        end)
+                    end
+                end
+            end
+        end
+    end
+
+    if fireclickdetector then
+        for detector in pairs(detectors) do
+            local part = partOf(detector)
+            if part then
+                local limit = math.min(RANGE, detector.MaxActivationDistance + 5)
+                if (part.Position - pos).Magnitude <= limit and ready(detector, now) then
+                    pcall(fireclickdetector, detector)
+                end
+            end
+        end
+    end
+
+    if firetouchinterest then
+        for tool in pairs(tools) do
+            local handle = tool:FindFirstChild("Handle")
+            local owner = tool.Parent and tool.Parent:IsA("Model") and Players:GetPlayerFromCharacter(tool.Parent)
+            if handle and handle:IsA("BasePart") and not owner then
+                if (handle.Position - pos).Magnitude <= RANGE and ready(tool, now) then
+                    pcall(function()
+                        firetouchinterest(root, handle, 0)
+                        task.wait()
+                        firetouchinterest(root, handle, 1)
+                    end)
+                end
+            end
+        end
+    end
+end
+
+task.spawn(function()
+    while screenGui == nil or screenGui.Parent do
+        if enabled then
+            local ok, err = pcall(step)
+            if not ok then warn("AutoPickup: " .. tostring(err)) end
+        end
+        task.wait(INTERVAL)
+    end
+end)
+
+-- GUI
+screenGui = Instance.new("ScreenGui")
+screenGui.Name = "HerobrineAutoPickup"
+screenGui.ResetOnSpawn = false
+screenGui.DisplayOrder = 998
+screenGui.Parent = playerGui
+
+local frame = Instance.new("Frame")
+frame.Size = UDim2.new(0, 130, 0, 86)
+frame.Position = UDim2.new(0, 10, 0.5, -43)
+frame.BackgroundColor3 = PURPLE
+frame.BackgroundTransparency = 0.15
+frame.BorderSizePixel = 0
+frame.Active = true
+frame.Draggable = true
+frame.Parent = screenGui
+
+local stroke = Instance.new("UIStroke")
+stroke.Color = WHITE
+stroke.Thickness = 1.5
+stroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+stroke.Parent = frame
+
+local function makeBtn(text, x, w)
+    local b = Instance.new("TextButton")
+    b.Size = UDim2.new(w, -9, 0, 24)
+    b.Position = UDim2.new(x, x == 0 and 6 or 3, 0, 6)
+    b.BackgroundColor3 = PURPLE
+    b.BorderSizePixel = 0
+    b.TextColor3 = WHITE
+    b.Font = Enum.Font.GothamBold
+    b.TextSize = 11
+    b.Text = text
+    b.Parent = frame
+    local st = Instance.new("UIStroke")
+    st.Color = WHITE
+    st.Thickness = 1.5
+    st.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+    st.Parent = b
+    return b
+end
+
+local onButton = makeBtn("ON", 0, 0.5)
+local offButton = makeBtn("OFF", 0.5, 0.5)
+
+local statusLabel = Instance.new("TextLabel")
+statusLabel.Size = UDim2.new(1, -12, 0, 16)
+statusLabel.Position = UDim2.new(0, 6, 0, 36)
+statusLabel.BackgroundTransparency = 1
+statusLabel.TextColor3 = WHITE
+statusLabel.Font = Enum.Font.Gotham
+statusLabel.TextSize = 10
+statusLabel.Text = "Status: OFF"
+statusLabel.Parent = frame
+
+local rangeBox = Instance.new("TextBox")
+rangeBox.Size = UDim2.new(1, -12, 0, 22)
+rangeBox.Position = UDim2.new(0, 6, 0, 56)
+rangeBox.BackgroundColor3 = PURPLE
+rangeBox.BorderSizePixel = 0
+rangeBox.TextColor3 = WHITE
+rangeBox.PlaceholderText = "Range"
+rangeBox.PlaceholderColor3 = Color3.fromRGB(190, 190, 190)
+rangeBox.Font = Enum.Font.GothamBold
+rangeBox.TextSize = 10
+rangeBox.Text = tostring(RANGE)
+rangeBox.ClearTextOnFocus = false
+rangeBox.Parent = frame
+
+local rangeStroke = Instance.new("UIStroke")
+rangeStroke.Color = WHITE
+rangeStroke.Thickness = 1.5
+rangeStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+rangeStroke.Parent = rangeBox
+
+local function setEnabled(value)
+    enabled = value
+    statusLabel.Text = "Status: " .. (enabled and "ON" or "OFF")
+    onButton.BackgroundTransparency = enabled and 0 or 0.5
+    offButton.BackgroundTransparency = enabled and 0.5 or 0
+end
+
+onButton.Activated:Connect(function() setEnabled(true) end)
+offButton.Activated:Connect(function() setEnabled(false) end)
+setEnabled(false)
+
+rangeBox.FocusLost:Connect(function()
+    local n = tonumber(rangeBox.Text)
+    if n and n > 0 then
+        RANGE = math.clamp(n, 1, 200)
+    end
+    rangeBox.Text = tostring(RANGE)
+end)
+]==],
+}
+
 local CMD_LIST = {}
 local CMD_LOWER = {}
 for name in pairs(CMD_URLS) do
+    table.insert(CMD_LIST, name)
+    CMD_LOWER[name:lower()] = name
+end
+for name in pairs(CMD_INLINE) do
     table.insert(CMD_LIST, name)
     CMD_LOWER[name:lower()] = name
 end
@@ -697,7 +937,11 @@ local function runUrl(url, arg)
 end
 
 local function runCommand(name)
-    if name == ";prox" then
+    if CMD_INLINE[name] then
+        local fn, err = loadstring(CMD_INLINE[name])
+        if not fn then error(err) end
+        fn()
+    elseif name == ";prox" then
         for _, v in ipairs(workspace:GetDescendants()) do
             if v:IsA("ProximityPrompt") then
                 v.HoldDuration = 0
