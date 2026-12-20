@@ -545,137 +545,23 @@ end
 
 -- Executors: command engine
 local CMD_URLS = {
-    [";tptool"] = "https://raw.githubusercontent.com/sovetskii-shashlik/Tptool/refs/heads/main/Tptool",
-    [";jerk"] = "https://pastefy.app/wa3v2Vgm/raw",
-    [";synapse"] = "https://raw.githubusercontent.com/sovetskii-shashlik/Synapse-x/refs/heads/main/Synapse%20x",
-    [";saveexec"] = "https://github.com/sovetskii-shashlik/Test/raw/main/SaveExec.lua",
-    [";looper"] = "https://github.com/sovetskii-shashlik/Test/raw/main/CodeLooper.lua",
-    [";antierr"] = "https://github.com/sovetskii-shashlik/Test/raw/main/AntiErr.lua",
-    [";guneditor"] = "https://github.com/sovetskii-shashlik/Test/raw/main/gun_settings",
-    [";HDAcmdbar"] = "https://github.com/sovetskii-shashlik/Test/raw/main/HDAdminCMDBAR",
-    [";slock"] = "https://github.com/sovetskii-shashlik/Test/raw/main/ShiftLock",
-    [";cspy"] = "https://raw.githubusercontent.com/Dan41/Roblox-Scripts/refs/heads/main/CHAT%20SPY%20-%202025/ChatSpy2025.lua",
-    [";harked"] = "https://raw.githubusercontent.com/JxcExploit/Harkedv2-script/main/Leaked-v2hardked",
-    [";comet"] = "https://raw.githubusercontent.com/FilteringEnabled/FE/main/Comet",
-    [";dhex"] = "https://github.com/sovetskii-shashlik/Destructed-hex/raw/refs/heads/main/Destructed%20hex%20gui",
-    [";straw"] = "https://github.com/C-Dr1ve/Strawberry/raw/refs/heads/main/Scanner_Source/V3.00.lua",
-    [";fc4"] = "https://pastebin.com/raw/H3281zhD",
-    [";r15anims"] = "https://raw.githubusercontent.com/7yd7/Hub/refs/heads/Branch/GUIS/Emotes.lua",
     [";aimbot"] = "https://github.com/sovetskii-shashlik/Test/raw/main/ArceusAim.lua",
-    [";aimlock"] = "https://glot.io/snippets/h91wfidbpz/raw/aimlock.lua",
-    [";dex"] = "https://raw.githubusercontent.com/infyiff/backup/main/dex.lua",
-    [";darkdex"] = "https://raw.githubusercontent.com/Babyhamsta/RBLX_Scripts/main/Universal/BypassedDarkDexV3.lua",
-    [";dex++"] = "https://github.com/sovetskii-shashlik/Test/raw/refs/heads/main/out.lua",
-    [";cobalt"] = "https://github.com/sovetskii-shashlik/Test/raw/main/cobalt.lua",
-    [";tlp"] = "https://github.com/sovetskii-shashlik/Test/raw/main/TheLastPath.lua",
-    [";sspym2"] = "https://github.com/caomod2077/Script/raw/main/RemoteSpy-V2.lua.txt?ysclid=mi9m0t96c728523456",
-    [";sspym3"] = "https://github.com/Footagesus/random-scripts/raw/main/RedZHub%2FMobileSpy.lua",
-    [";sspym4"] = "https://github.com/kuro5222/Kuro/raw/refs%2Fheads%2Fmain/RSpy.txt",
-    [";sspy"] = "https://github.com/exxtremestuffs/SimpleSpySource/raw/master/SimpleSpy.lua",
-    [";sspyV3"] = "https://raw.githubusercontent.com/infyiff/backup/main/SimpleSpyV3/main.lua",
-    [";rspy"] = "https://github.com/exxtremestuffs/SimpleSpySource/raw/master/SimpleSpy.lua",
-    [";hydroxide"] = "https://github.com/sovetskii-shashlik/Test/raw/main/hydroxide.lua",
-    [";silentspy"] = "https://raw.githubusercontent.com/FryzerHub/Biggestscript/refs/heads/main/SilentSpy",
-    [";knpc2"] = "https://github.com/sovetskii-shashlik/Test/raw/main/KillNPC.lua",
-    [";OCDtool"] = "https://github.com/sovetskii-shashlik/Test/raw/main/OCDT.lua",
-    [";esp"] = "https://github.com/sovetskii-shashlik/Test/raw/main/esp.lua",
-    [";hitbox"] = "https://raw.githubusercontent.com/hm5650/Hitblox/refs/heads/main/Hitblox",
-    [";cvb"] = "https://github.com/sovetskii-shashlik/Test/raw/main/cvb.lua",
-    [";ska"] = "https://raw.githubusercontent.com/hm5650/InstantKillig/refs/heads/main/Coolkillguithingy",
-    [";reach"] = "https://raw.githubusercontent.com/wuxuin/Reach-sword/refs/heads/main/Reach%20sword",
-    [";reach2"] = "https://github.com/sovetskii-shashlik/Test/raw/main/reach.lua",
-    [";reach3"] = "https://github.com/sovetskii-shashlik/Test/raw/main/ReachSwordNew.lua",
-    [";reach4"] = "https://pastebin.com/raw/CCh9W9Tt",
-    [";cfling"] = "https://github.com/sovetskii-shashlik/Test/raw/main/cfling.lua",
-    [";finger"] = "https://gitlab.com/sovetskii-shashlik/fingerguiv3/-/raw/main/FingerGuiV3.lua",
-    [";finger2"] = "https://raw.githubusercontent.com/ChomikDev/ShitScripts/refs/heads/main/Finger%20FE.lua",
-    [";spdmtr"] = "https://pastebin.com/raw/WYi7Bm8u",
     [";fly2"] = "https://github.com/sovetskii-shashlik/Test/raw/main/FlyGui",
-    [";invis3"] = "https://raw.githubusercontent.com/hm5650/Invis/refs/heads/main/Invistoggle",
-    [";fling"] = "https://github.com/sovetskii-shashlik/Test/raw/main/FlingGui",
-    [";ngp"] = "https://raw.githubusercontent.com/hm5650/Gravity-inverter/refs/heads/main/GI",
-    [";rkt"] = "https://raw.githubusercontent.com/sovetskii-shashlik/RTT-Tool/main/RKT%20Tool",
-    [";radar"] = "https://github.com/sovetskii-shashlik/Test/raw/main/radar.lua",
     [";bp5"] = "https://github.com/sovetskii-shashlik/Test/raw/main/Shashlik%20Bring%20Parts%20V2",
     [";bp6"] = "https://github.com/sovetskii-shashlik/Test/raw/main/AKBringPartsOld",
     [";bp7"] = "https://pastebin.com/raw/bbBracWG",
     [";bp8"] = "https://github.com/sovetskii-shashlik/Test/raw/main/Hurricane.lua",
     [";bp9"] = "https://github.com/sovetskii-shashlik/Test/raw/main/AKBringPartsNew",
-    [";synapse2"] = "https://raw.githubusercontent.com/AZYsGithub/Chillz-s-scripts/main/Synapse-X-Remake.lua",
-    [";krnl"] = "https://raw.githubusercontent.com/AZYsGithub/Chillz-s-scripts/refs/heads/main/KRNL%20UI%20Remake.lua",
-    [";mvtool"] = "https://pastefy.app/Vcuyg09O/raw",
-    [";krnl2"] = "https://raw.githubusercontent.com/wtfplayer/redemption/main/krnlnoui.lua",
-    [";krnlk"] = "https://pastebin.com/raw/DfjrwJie",
-    [";akp3"] = "https://pastebin.com/raw/DfjrwJie",
-    [";rtt"] = "https://raw.githubusercontent.com/sovetskii-shashlik/RTT-Tool/refs/heads/main/RTT%20Tool",
-    [";bhtool"] = "https://raw.githubusercontent.com/sovetskii-shashlik/Blackhole/refs/heads/main/Blackhole",
-    [";bypass"] = "https://raw.githubusercontent.com/m1kp0/universal_scripts/refs/heads/main/chat_bypass.lua",
-    [";keyb2"] = "https://github.com/ltseverydayyou/uuuuuuu/raw/refs/heads/main/VirtualKeyboard.lua",
-    [";na3"] = "https://github.com/ltseverydayyou/Nameless-Admin/raw/refs/heads/main/Source.lua",
-    [";backpack"] = "https://raw.githubusercontent.com/ltseverydayyou/uuuuuuu/refs/heads/main/mobileBACKPACK.lua",
-    [";backpack2"] = "https://glot.io/snippets/h9u1v79k2y/raw/CusInv.lua",
-    [";acl"] = "https://raw.githubusercontent.com/AnthonyIsntHere/anthonysrepository/main/scripts/AntiChatLogger.lua",
-    [";srp4"] = "https://raw.githubusercontent.com/sovetskii-shashlik/Avtor-ring-parts-Updated/refs/heads/main/Avtor%20ring%20parts",
-    [";qcmd"] = "https://gist.github.com/someunknowndude/38cecea5be9d75cb743eac8b1eaf6758/raw",
-    [";knpc"] = "https://pastebin.com/raw/DcSXwXqC",
-    [";grtool"] = "https://raw.githubusercontent.com/sovetskii-shashlik/GrabTool/refs/heads/main/GrabToolFix",
-    [";gripfling"] = "https://paste.myconan.net/646147.txt",
-    [";wapr6"] = "https://github.com/sovetskii-shashlik/Test/raw/main/WarAnimPackrR6.lua",
-    [";eclo"] = "https://github.com/sovetskii-shashlik/Test/raw/main/EchoLocator.lua",
-    [";SAimbot"] = "https://github.com/sovetskii-shashlik/Test/raw/main/ShashlikAim.lua",
-    [";srp2"] = "https://rawscripts.net/raw/Universal-Script-Open-Source-Ring-Parts-26702",
-    [";toolgui"] = "https://pastebin.com/raw/ZvstfPXM",
-    [";srp3"] = "https://raw.githubusercontent.com/sovetskii-shashlik/Super-ring-parts-without-massage/refs/heads/main/Super%20ring%20parts",
-    [";hth"] = "https://pastefy.app/tI5b3OVD/raw",
     [";bp4"] = "https://github.com/sovetskii-shashlik/Test/raw/main/Shashlik%20Bring%20Parts%20V1",
     [";bp10"] = "https://github.com/sovetskii-shashlik/Test/raw/main/NewBringParts.lua",
     [";bp11"] = "https://raw.githubusercontent.com/hm5650/BringParts/refs/heads/main/BringParts.lua",
-    [";rc7"] = "https://raw.githubusercontent.com/FilteringEnabled/FE/main/rc7",
-    [";search"] = "https://raw.githubusercontent.com/AZYsGithub/chillz-workshop/main/ScriptSearcher",
-    [";crouch"] = "https://pastebin.com/raw/sebBaBWi",
-    [";rp2"] = "https://pastefy.app/hdd1kF9c/raw",
-    [";zomb"] = "https://pastefy.app/w7KnPY70/raw",
-    [";rp"] = "https://raw.githubusercontent.com/sovetskii-shashlik/Ritual-parts/refs/heads/main/Ritual%20parts%20without%20message",
-    [";wibtt"] = "https://raw.githubusercontent.com/BaconBossScript/Crazy/main/Crazy",
-    [";keyb"] = "https://pastefy.app/Te4dwSw2/raw",
-    [";roa"] = "https://raw.githubusercontent.com/randomstring0/new/refs/heads/main/cmd.lua",
     [";fly"] = "https://pastefy.app/M0N30XXG/raw",
-    [";srp"] = "https://rawscripts.net/raw/Universal-Script-SUPER-RING-PARTS-V3-WITH-NO-MESSAGE-26385",
-    [";fc1"] = "https://pastefy.app/9CDN9Kaj/raw",
-    [";fc2"] = "https://raw.githubusercontent.com/zephyr10101/CameraSpy/main/Script",
-    [";fc3"] = "https://raw.githubusercontent.com/GhostPlayer352/Test4/main/Freecam",
-    [";sfly"] = "https://glot.io/snippets/h8id91ebrx/raw/supermanfly.lua",
-    [";sfly2"] = "https://github.com/sovetskii-shashlik/Test/raw/main/sfly.lua",
-    [";tfling"] = "https://pastebin.com/raw/rfKaavP3",
-    [";tfling2"] = "https://pastebin.com/raw/TXMNj1yy",
-    [";conchat"] = "https://github.com/sovetskii-shashlik/FE-console-typer/raw/main/chat.lua",
-    [";avtor"] = "https://raw.githubusercontent.com/Avtor1zaTion/Avtor/main/AvtorHub",
-    [";gh"] = "https://raw.githubusercontent.com/GhostPlayer352/Test4/main/GhostHub",
-    [";keyb3"] = "https://raw.githubusercontent.com/Xxtan31/Ata/main/deltakeyboardcrack.txt",
-    [";keyb4"] = "https://raw.githubusercontent.com/advxzivhsjjdhxhsidifvsh/mobkeyboard/main/main.txt",
-    [";na2"] = "https://scriptblox.com/raw/Universal-Script-Nameless-admin-14114",
-    [";tictactoe"] = "https://raw.githubusercontent.com/GhostPlayer352/Test4/refs/heads/main/Tic%20Tac%20Toe",
-    [";inf"] = "https://github.com/mxsynry/infiniteyield-reborn/raw/refs/heads/master/source",
-    [";na1"] = "https://github.com/Silly-Exploiter/NamedAdmin/raw/refs/heads/main/Script",
-    [";le"] = "https://raw.githubusercontent.com/sovetskii-shashlik/Lelele-bypasser/refs/heads/main/LeLeBypasser.txt",
     [";bp1"] = "https://raw.githubusercontent.com/Bac0nHck/Scripts/main/BringFlingPlayers",
     [";bp2"] = "https://github.com/sovetskii-shashlik/Test/raw/main/BetterBringParts",
     [";bp3"] = "https://raw.githubusercontent.com/GoofyBlox/GoofyZ/refs/heads/main/Best/VorteX.lua",
-    [";tel1"] = "https://rawscripts.net/raw/a-literal-baseplate.-FE-Telekinesis-15523",
-    [";tel2"] = "https://raw.githubusercontent.com/randomstring0/Qwerty/refs/heads/main/qwerty11.lua",
-    [";punch"] = "https://github.com/sovetskii-shashlik/Test/raw/main/PunchFling",
-    [";akp1"] = "https://raw.githubusercontent.com/zephyr10101/ignore-touchinterests/main/main",
-    [";akp2"] = "https://raw.githubusercontent.com/sovetskii-shashlik/Anti-kill-parts-updated-/refs/heads/main/Anti%20kill%20parts%20by%20Zephyr",
-    [";tel3"] = "https://raw.githubusercontent.com/sakupenXD/SakupScripts/main/Telekinesis",
-    [";invis"] = "https://pastebin.com/raw/3Rnd9rHf",
-    [";cunc"] = "https://glot.io/snippets/h4d9a8gprw/raw/main.lua",
-    [";invis2"] = "https://raw.githubusercontent.com/CloudHub111/Scripts/refs/heads/main/Fe%20Invisible%20Beta",
-    [";krunox"] = "https://github.com/sovetskii-shashlik/Test/raw/main/eaakrun",
-    [";glios"] = "https://glot.io/snippets/gua2ntmbdm/raw/main.lua",
 }
 
 local CMD_ARGS = {
-    [";rp2"] = "T.me/AvtorScripts",
 }
 
 local CMD_INLINE = {
@@ -924,7 +810,7 @@ for name in pairs(CMD_INLINE) do
     table.insert(CMD_LIST, name)
     CMD_LOWER[name:lower()] = name
 end
-for _, name in ipairs({";cmds", ";prox", ";jerk"}) do
+for _, name in ipairs({";cmds"}) do
     table.insert(CMD_LIST, name)
     CMD_LOWER[name:lower()] = name
 end
@@ -941,22 +827,6 @@ local function runCommand(name)
         local fn, err = loadstring(CMD_INLINE[name])
         if not fn then error(err) end
         fn()
-    elseif name == ";prox" then
-        for _, v in ipairs(workspace:GetDescendants()) do
-            if v:IsA("ProximityPrompt") then
-                v.HoldDuration = 0
-            end
-        end
-    elseif name == ";jerk" then
-        local humanoid = player.Character and player.Character:FindFirstChildOfClass("Humanoid")
-        if humanoid and humanoid.RigType == Enum.HumanoidRigType.R6 then
-            runUrl(SCRIPTS["Herobrine R6"])
-        else
-            runUrl(SCRIPTS["Herobrine R15"])
-        end
-    elseif name == ";glios" then
-        pcall(function() writefile(".nonecing", "white") end)
-        runUrl(CMD_URLS[name])
     else
         runUrl(CMD_URLS[name], CMD_ARGS[name])
     end
