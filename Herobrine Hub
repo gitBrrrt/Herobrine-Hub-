@@ -134,6 +134,28 @@ local function styleButton(button)
     button.ZIndex = 4
     button.ClipsDescendants = false
 
+    if button:IsA("TextButton") then
+        button.BackgroundTransparency = 1
+        button.TextStrokeColor3 = Color3.fromRGB(0, 0, 0)
+        button.TextStrokeTransparency = 0.3
+
+        local img = Instance.new("ImageLabel")
+        img.Name = "HerobrineImage"
+        img.Size = UDim2.new(1, 0, 1, 0)
+        img.BackgroundColor3 = PURPLE
+        img.BackgroundTransparency = 0
+        img.BorderSizePixel = 0
+        img.Image = IMAGE_ID
+        img.ImageColor3 = Color3.fromRGB(125, 105, 150)
+        img.ScaleType = Enum.ScaleType.Crop
+        img.ZIndex = button.ZIndex - 1
+        img.Parent = button
+
+        button:GetPropertyChangedSignal("ZIndex"):Connect(function()
+            img.ZIndex = button.ZIndex - 1
+        end)
+    end
+
     local corner = Instance.new("UICorner")
     corner.CornerRadius = UDim.new(0, 0)
     corner.Parent = button
@@ -270,6 +292,132 @@ task.spawn(function()
         gameNameRow.Text = "Game Name: " .. gameName
     end
 end)
+
+local function createSkinCard()
+    local card = Instance.new("Frame")
+    card.Name = "SkinCard"
+    card.Size = UDim2.new(1, -8, 0, 168)
+    card.LayoutOrder = -1
+    card.BackgroundColor3 = PURPLE
+    card.BackgroundTransparency = 0.25
+    card.BorderSizePixel = 0
+    card.ZIndex = 4
+    card.Parent = homeScroll
+
+    local cardStroke = Instance.new("UIStroke")
+    cardStroke.Color = WHITE
+    cardStroke.Thickness = 1.5
+    cardStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+    cardStroke.Parent = card
+
+    local avatar = Instance.new("ImageLabel")
+    avatar.Size = UDim2.new(0, 104, 0, 104)
+    avatar.Position = UDim2.new(0.5, -52, 0, 4)
+    avatar.BackgroundTransparency = 1
+    avatar.ScaleType = Enum.ScaleType.Fit
+    avatar.ZIndex = 5
+    avatar.Parent = card
+
+    local nameLabel = Instance.new("TextLabel")
+    nameLabel.Size = UDim2.new(1, -8, 0, 14)
+    nameLabel.Position = UDim2.new(0, 4, 0, 110)
+    nameLabel.BackgroundTransparency = 1
+    nameLabel.TextColor3 = WHITE
+    nameLabel.TextSize = 9
+    nameLabel.Font = Enum.Font.GothamBold
+    nameLabel.TextTruncate = Enum.TextTruncate.AtEnd
+    nameLabel.ZIndex = 5
+    nameLabel.Parent = card
+
+    local nameBox = Instance.new("TextBox")
+    nameBox.Size = UDim2.new(1, -12, 0, 18)
+    nameBox.Position = UDim2.new(0, 6, 0, 126)
+    nameBox.PlaceholderText = "Username / ID"
+    nameBox.PlaceholderColor3 = Color3.fromRGB(190, 190, 190)
+    nameBox.Text = ""
+    nameBox.ClearTextOnFocus = false
+    nameBox.TextSize = 9
+    nameBox.Parent = card
+    styleButton(nameBox)
+    nameBox.ZIndex = 5
+
+    local showButton = Instance.new("TextButton")
+    showButton.Size = UDim2.new(0.5, -9, 0, 18)
+    showButton.Position = UDim2.new(0, 6, 0, 147)
+    showButton.Text = "SHOW"
+    showButton.TextSize = 9
+    showButton.Parent = card
+    styleButton(showButton)
+    showButton.ZIndex = 5
+
+    local meButton = Instance.new("TextButton")
+    meButton.Size = UDim2.new(0.5, -9, 0, 18)
+    meButton.Position = UDim2.new(0.5, 3, 0, 147)
+    meButton.Text = "ME"
+    meButton.TextSize = 9
+    meButton.Parent = card
+    styleButton(meButton)
+    meButton.ZIndex = 5
+
+    local function showSkin(userId, label)
+        avatar.Image = "rbxthumb://type=AvatarBust&id=" .. userId .. "&w=420&h=420"
+        nameLabel.Text = "Skin: " .. label
+    end
+
+    local function findUserId(query)
+        local lowered = query:lower()
+        for _, plr in ipairs(Players:GetPlayers()) do
+            if plr.Name:lower() == lowered or plr.DisplayName:lower() == lowered then
+                return plr.UserId, plr.Name
+            end
+        end
+        for _, plr in ipairs(Players:GetPlayers()) do
+            if plr.Name:lower():sub(1, #lowered) == lowered or plr.DisplayName:lower():sub(1, #lowered) == lowered then
+                return plr.UserId, plr.Name
+            end
+        end
+
+        local numeric = tonumber(query)
+        if numeric then
+            local ok, name = pcall(function()
+                return Players:GetNameFromUserIdAsync(numeric)
+            end)
+            if ok then return numeric, name end
+        end
+
+        local ok, id = pcall(function()
+            return Players:GetUserIdFromNameAsync(query)
+        end)
+        if ok and id then return id, query end
+        return nil
+    end
+
+    showButton.Activated:Connect(function()
+        local query = nameBox.Text:match("^%s*(.-)%s*$")
+        if query == "" then
+            nameLabel.Text = "Enter username"
+            return
+        end
+        nameLabel.Text = "Loading..."
+        task.spawn(function()
+            local id, name = findUserId(query)
+            if id then
+                showSkin(id, name)
+            else
+                nameLabel.Text = "Player not found"
+            end
+        end)
+    end)
+
+    meButton.Activated:Connect(function()
+        nameBox.Text = ""
+        showSkin(player.UserId, player.Name)
+    end)
+
+    showSkin(player.UserId, player.Name)
+end
+
+createSkinCard()
 
 local function updateHomeInfo()
     usernameRow.Text = "Username: " .. player.Name
@@ -411,6 +559,9 @@ local function createMusicTab()
         {"Back & Front", "14145627474"},
         {"Doradura Remix", "98562734934611"},
         {"Kalinka", "1845924062"},
+        {"Dym Bez Ognya", "140461949673910"},
+        {"Soviet March", "1841140365"},
+        {"Russian Folk Dance", "1840183276"},
     }
 
     local idRow = Instance.new("Frame")
