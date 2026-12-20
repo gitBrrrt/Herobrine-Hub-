@@ -46,7 +46,7 @@ local IMAGE_ID = "rbxthumb://type=Asset&id=73552351849290&w=420&h=420"
 
 local SCRIPTS = {
     ["Herobrine Esp"] = "https://pastebin.com/raw/i65tRPsS",
-    ["Herobrine Srd7"] = "https://pastebin.com/raw/8PXp162p",
+    ["Herobrine Srd7"] = "https://pastebin.com/raw/CRf2q420",
     ["Herobrine Fling"] = "https://github.com/sovetskii-shashlik/Test/raw/main/FlingGui",
     ["Herobrine Bring"] = "https://github.com/sovetskii-shashlik/Test/raw/main/Shashlik%20Bring%20Parts%20V1",
     ["Herobrine Ring"] = "https://pastebin.com/raw/1DRSYwmP",
