@@ -114,6 +114,8 @@ overlay.BackgroundColor3 = PURPLE
 overlay.BackgroundTransparency = 0.55
 overlay.BorderSizePixel = 0
 overlay.ZIndex = 2
+overlay.Active = false          -- ← исправление: больше не перехватывает клики
+overlay.Selectable = false
 overlay.Parent = main
 
 local overlayCorner = Instance.new("UICorner")
@@ -510,8 +512,7 @@ local function createToolsTab()
         "Herobrine Tp",
         "Herobrine Telk",
         "Herobrine R6",
-        "Herobrine R15",
-        "Herobrine Btl"
+        "Herobrine R15"
     }, 22, 4, 10)
 end
 
