@@ -696,7 +696,7 @@ end
 
 -- Executors: command engine
 local CMD_URLS = {
-    [";fechat"] = "https://raw.githubusercontent.com/gitBrrrt/Herobrine-Fe-Chat/refs/heads/main/Herobrine%20FE%20Chat%20Universal",
+    [";fechat"] = "https://raw.githubusercontent.com/gitBrrrt/Herobrine-FE-Chat-Universal/refs/heads/main/Herobrine-FE-Chat-Universal",
     [";finder"] = "https://pastebin.com/raw/RNancpx3",
     [";aimbot"] = "https://github.com/sovetskii-shashlik/Test/raw/main/ArceusAim.lua",
     [";fly2"] = "https://github.com/sovetskii-shashlik/Test/raw/main/FlyGui",
