@@ -45,7 +45,7 @@ local PURPLE = Color3.fromRGB(35, 15, 55)
 local IMAGE_ID = "rbxthumb://type=Asset&id=73552351849290&w=420&h=420"
 
 local SCRIPTS = {
-    ["Herobrine Esp"] = "https://pastebin.com/raw/i65tRPsS",
+    ["Herobrine Esp"] = "https://raw.githubusercontent.com/gitBrrrt/Universal-Herobrine-Esp/refs/heads/main/Universal%20Herobrine%20Esp",
     ["Herobrine Srd7"] = "https://pastebin.com/raw/CRf2q420",
     ["Herobrine Fling"] = "https://github.com/sovetskii-shashlik/Test/raw/main/FlingGui",
     ["Herobrine Bring"] = "https://github.com/sovetskii-shashlik/Test/raw/main/Shashlik%20Bring%20Parts%20V1",
