@@ -46,9 +46,7 @@ local IMAGE_ID = "rbxthumb://type=Asset&id=73552351849290&w=420&h=420"
 
 local SCRIPTS = {
     ["Herobrine Esp"] = "https://raw.githubusercontent.com/gitBrrrt/Universal-Herobrine-Esp/refs/heads/main/Universal%20Herobrine%20Esp",
-    ["Herobrine Srd7"] = "https://pastebin.com/raw/CRf2q420",
     ["Herobrine Fling"] = "https://github.com/sovetskii-shashlik/Test/raw/main/FlingGui",
-    ["Herobrine Bring"] = "https://github.com/sovetskii-shashlik/Test/raw/main/Shashlik%20Bring%20Parts%20V1",
     ["Herobrine Ring"] = "https://pastebin.com/raw/1DRSYwmP",
     ["Herobrine Scp"] = "https://github.com/sovetskii-shashlik/Test/raw/main/SCPGamesKiller.lua",
     ["Herobrine vanish"] = "https://rawscripts.net/raw/Universal-Script-Invisible-script-20557",
@@ -490,9 +488,7 @@ end
 local function createScriptsButtons()
     createButtonList("ScriptsScroll", {
         "Herobrine Esp",
-        "Herobrine Srd7",
         "Herobrine Fling",
-        "Herobrine Bring",
         "Herobrine Ring",
         "Herobrine Scp",
         "Herobrine vanish",
@@ -700,19 +696,8 @@ local CMD_URLS = {
     [";fechat"] = "https://raw.githubusercontent.com/gitBrrrt/Herobrine-FE-Chat-Universal/refs/heads/main/Herobrine-FE-Chat-Universal",
     [";finder"] = "https://raw.githubusercontent.com/gitBrrrt/Server-Finder/refs/heads/main/Server-Finder",
     [";aimbot"] = "https://github.com/sovetskii-shashlik/Test/raw/main/ArceusAim.lua",
-    [";fly2"] = "https://github.com/sovetskii-shashlik/Test/raw/main/FlyGui",
-    [";bp5"] = "https://github.com/sovetskii-shashlik/Test/raw/main/Shashlik%20Bring%20Parts%20V2",
-    [";bp6"] = "https://github.com/sovetskii-shashlik/Test/raw/main/AKBringPartsOld",
-    [";bp7"] = "https://pastebin.com/raw/bbBracWG",
-    [";bp8"] = "https://github.com/sovetskii-shashlik/Test/raw/main/Hurricane.lua",
-    [";bp9"] = "https://github.com/sovetskii-shashlik/Test/raw/main/AKBringPartsNew",
     [";bp4"] = "https://github.com/sovetskii-shashlik/Test/raw/main/Shashlik%20Bring%20Parts%20V1",
-    [";bp10"] = "https://github.com/sovetskii-shashlik/Test/raw/main/NewBringParts.lua",
-    [";bp11"] = "https://raw.githubusercontent.com/hm5650/BringParts/refs/heads/main/BringParts.lua",
-    [";fly"] = "https://pastefy.app/M0N30XXG/raw",
-    [";bp1"] = "https://raw.githubusercontent.com/Bac0nHck/Scripts/main/BringFlingPlayers",
-    [";bp2"] = "https://github.com/sovetskii-shashlik/Test/raw/main/BetterBringParts",
-    [";bp3"] = "https://raw.githubusercontent.com/GoofyBlox/GoofyZ/refs/heads/main/Best/VorteX.lua",
+    [";bring"] = "https://raw.githubusercontent.com/gitBrrrt/Unew-Bring-Parts/refs/heads/main/Bring%20Herobrine",
 }
 
 local CMD_ARGS = {
