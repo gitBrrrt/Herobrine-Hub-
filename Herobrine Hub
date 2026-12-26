@@ -47,12 +47,20 @@ local PURPLE = Color3.fromRGB(35, 15, 55)
 local IMAGE_ID = "rbxthumb://type=Asset&id=73552351849290&w=420&h=420"
 
 local guiScale = 0.88
-local cornerPx = 6
+local cornerPx = 10
 local HUB_W, HUB_H = 230, 150
 local function R()
     return UDim.new(0, cornerPx)
 end
 local collapseHub, expandHub
+local function addPad(frame)
+    local pad = Instance.new("UIPadding")
+    pad.PaddingTop = UDim.new(0, 2)
+    pad.PaddingLeft = UDim.new(0, 2)
+    pad.PaddingRight = UDim.new(0, 2)
+    pad.PaddingBottom = UDim.new(0, 2)
+    pad.Parent = frame
+end
 
 local SCRIPTS = {
     ["Herobrine Esp"] = "https://pastebin.com/raw/i65tRPsS",
@@ -168,8 +176,8 @@ end
 
 local headerBar = Instance.new("Frame")
 headerBar.Name = "HeaderBar"
-headerBar.Size = UDim2.new(1, 0, 0, 32)
-headerBar.Position = UDim2.new(0, 0, 0, 0)
+headerBar.Size = UDim2.new(1, -8, 0, 26)
+headerBar.Position = UDim2.new(0, 4, 0, 4)
 headerBar.BackgroundColor3 = PURPLE
 headerBar.BackgroundTransparency = 0
 headerBar.BorderSizePixel = 0
@@ -181,8 +189,8 @@ headerCorner.CornerRadius = R()
 headerCorner.Parent = headerBar
 
 local title = Instance.new("TextLabel")
-title.Size = UDim2.new(1, 0, 0, 32)
-title.Position = UDim2.new(0, 0, 0, 0)
+title.Size = UDim2.new(1, 0, 0, 26)
+title.Position = UDim2.new(0, 0, 0, 4)
 title.BackgroundTransparency = 1
 title.Text = "Herobrine Hub"
 title.TextColor3 = WHITE
@@ -192,8 +200,8 @@ title.ZIndex = 7
 title.Parent = main
 
 local hideBtn = Instance.new("TextButton")
-hideBtn.Size = UDim2.new(0, 22, 0, 20)
-hideBtn.Position = UDim2.new(1, -26, 0, 6)
+hideBtn.Size = UDim2.new(0, 20, 0, 20)
+hideBtn.Position = UDim2.new(1, -26, 0, 7)
 hideBtn.Text = "-"
 hideBtn.TextSize = 12
 hideBtn.Parent = main
@@ -205,14 +213,14 @@ end)
 
 local tabs = Instance.new("ScrollingFrame")
 tabs.Name = "Tabs"
-tabs.Size = UDim2.new(0, 86, 0, 108)
-tabs.Position = UDim2.new(0, 6, 0, 36)
+tabs.Size = UDim2.new(0, 86, 0, 106)
+tabs.Position = UDim2.new(0, 6, 0, 38)
 tabs.BackgroundTransparency = 1
 tabs.BorderSizePixel = 0
 tabs.ScrollBarThickness = 3
 tabs.AutomaticCanvasSize = Enum.AutomaticSize.Y
 tabs.CanvasSize = UDim2.new(0, 0, 0, 0)
-tabs.ClipsDescendants = false
+tabs.ClipsDescendants = true
 tabs.ZIndex = 3
 tabs.Parent = main
 
@@ -220,13 +228,14 @@ local tabLayout = Instance.new("UIListLayout")
 tabLayout.SortOrder = Enum.SortOrder.LayoutOrder
 tabLayout.Padding = UDim.new(0, 3)
 tabLayout.Parent = tabs
+addPad(tabs)
 
 local content = Instance.new("Frame")
 content.Name = "Content"
-content.Position = UDim2.new(0, 98, 0, 36)
-content.Size = UDim2.new(0, 124, 0, 108)
+content.Position = UDim2.new(0, 98, 0, 38)
+content.Size = UDim2.new(0, 124, 0, 106)
 content.BackgroundTransparency = 1
-content.ClipsDescendants = false
+content.ClipsDescendants = true
 content.ZIndex = 3
 content.Parent = main
 
@@ -245,6 +254,7 @@ local homeLayout = Instance.new("UIListLayout")
 homeLayout.Padding = UDim.new(0, 3)
 homeLayout.SortOrder = Enum.SortOrder.LayoutOrder
 homeLayout.Parent = homeScroll
+addPad(homeScroll)
 
 local function createInfoRow(text)
     local container = Instance.new("Frame")
@@ -318,6 +328,10 @@ local function createSkinCard()
     card.BorderSizePixel = 0
     card.ZIndex = 4
     card.Parent = homeScroll
+
+    local cardCorner = Instance.new("UICorner")
+    cardCorner.CornerRadius = R()
+    cardCorner.Parent = card
 
     local cardStroke = Instance.new("UIStroke")
     cardStroke.Color = WHITE
@@ -456,7 +470,7 @@ local function createButtonList(frameName, names, buttonHeight, spacing, textSiz
     scroll.ScrollBarThickness = 3
     scroll.AutomaticCanvasSize = Enum.AutomaticSize.Y
     scroll.CanvasSize = UDim2.new(0, 0, 0, 0)
-    scroll.ClipsDescendants = false
+    scroll.ClipsDescendants = true
     scroll.ZIndex = 3
     scroll.Parent = content
 
@@ -464,6 +478,7 @@ local function createButtonList(frameName, names, buttonHeight, spacing, textSiz
     layout.Padding = UDim.new(0, spacing)
     layout.SortOrder = Enum.SortOrder.LayoutOrder
     layout.Parent = scroll
+    addPad(scroll)
 
     for index, name in ipairs(names) do
         local button = Instance.new("TextButton")
@@ -598,7 +613,7 @@ local function createMusicTab()
     scroll.ScrollBarThickness = 3
     scroll.AutomaticCanvasSize = Enum.AutomaticSize.Y
     scroll.CanvasSize = UDim2.new(0, 0, 0, 0)
-    scroll.ClipsDescendants = false
+    scroll.ClipsDescendants = true
     scroll.ZIndex = 3
     scroll.Parent = content
 
@@ -606,6 +621,7 @@ local function createMusicTab()
     layout.Padding = UDim.new(0, 4)
     layout.SortOrder = Enum.SortOrder.LayoutOrder
     layout.Parent = scroll
+    addPad(scroll)
 
     local idRow = Instance.new("Frame")
     idRow.Size = UDim2.new(1, -8, 0, 22)
@@ -1238,6 +1254,10 @@ local function createExecutorsTab()
         winScale.Scale = guiScale
         winScale.Parent = win
 
+        local winCorner = Instance.new("UICorner")
+        winCorner.CornerRadius = R()
+        winCorner.Parent = win
+
         local winStroke = Instance.new("UIStroke")
         winStroke.Color = WHITE
         winStroke.Thickness = 1.5
@@ -1399,6 +1419,7 @@ local function createSettingsTab()
     layout.Padding = UDim.new(0, 4)
     layout.SortOrder = Enum.SortOrder.LayoutOrder
     layout.Parent = scroll
+    addPad(scroll)
 
     local function addSetting(order, getText, onMinus, onPlus)
         local row = Instance.new("Frame")
@@ -1453,7 +1474,7 @@ local function createSettingsTab()
     addSetting(2,
         function() return "Corners: " .. cornerPx end,
         function() cornerPx = math.max(0, cornerPx - 2) applyCorners() end,
-        function() cornerPx = math.min(16, cornerPx + 2) applyCorners() end)
+        function() cornerPx = math.min(20, cornerPx + 2) applyCorners() end)
 
     addSetting(3,
         function() return "Size: " .. math.floor(guiScale * 100 + 0.5) .. "%" end,
