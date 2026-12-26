@@ -1589,7 +1589,7 @@ local busy = false
 
 local function makeParticle(pos)
     local p = Instance.new("Frame")
-    p.Size = UDim2.fromOffset(7, 7)
+    p.Size = UDim2.fromOffset(3, 3)
     p.AnchorPoint = Vector2.new(0.5, 0.5)
     p.Position = UDim2.fromOffset(pos.X, pos.Y)
     p.BackgroundColor3 = PARTICLE_COLORS[math.random(#PARTICLE_COLORS)]
@@ -1644,6 +1644,12 @@ local function morph(startFn, endFn, onDone)
     onDone()
 end
 
+local function posToVec(u)
+    local sc = fx.AbsoluteSize
+    return Vector2.new(u.X.Scale * sc.X + u.X.Offset, u.Y.Scale * sc.Y + u.Y.Offset)
+end
+
+-- у хаба и круга свои независимые позиции: частицы летят туда, где стоит круг
 collapseHub = function()
     if busy or not main.Visible then return end
     busy = true
@@ -1653,17 +1659,16 @@ collapseHub = function()
         cmdWindow = nil
     end
 
-    local origin = fx.AbsolutePosition
     local size = main.AbsoluteSize
-    local center = main.AbsolutePosition - origin + size / 2
+    local hubCenter = posToVec(main.Position)
+    local circleCenter = posToVec(toggleButton.Position)
 
-    toggleButton.Position = UDim2.fromOffset(center.X, center.Y)
     main.Visible = false
 
     task.spawn(function()
         morph(
-            function() return randInRect(center, size.X, size.Y) end,
-            function() return randInCircle(center, 14) end,
+            function() return randInRect(hubCenter, size.X, size.Y) end,
+            function() return randInCircle(circleCenter, 14) end,
             function()
                 toggleButton.Size = UDim2.fromOffset(0, 0)
                 toggleButton.Visible = true
@@ -1680,15 +1685,15 @@ expandHub = function()
     if busy or main.Visible then return end
     busy = true
 
-    local origin = fx.AbsolutePosition
     local screen = fx.AbsoluteSize
-    local circleCenter = toggleButton.AbsolutePosition - origin + toggleButton.AbsoluteSize / 2
+    local circleCenter = posToVec(toggleButton.Position)
 
     local size = Vector2.new(HUB_W, HUB_H) * guiScale
     local half = size / 2
+    local hubCenter = posToVec(main.Position)
     local target = Vector2.new(
-        math.clamp(circleCenter.X, half.X, math.max(half.X, screen.X - half.X)),
-        math.clamp(circleCenter.Y, half.Y, math.max(half.Y, screen.Y - half.Y))
+        math.clamp(hubCenter.X, half.X, math.max(half.X, screen.X - half.X)),
+        math.clamp(hubCenter.Y, half.Y, math.max(half.Y, screen.Y - half.Y))
     )
 
     toggleButton.Visible = false
@@ -1769,6 +1774,21 @@ main:GetPropertyChangedSignal("AbsolutePosition"):Connect(function()
 
     if x ~= pos.X or y ~= pos.Y then
         main.Position = UDim2.fromOffset(x + size.X / 2, y + size.Y / 2)
+    end
+end)
+
+toggleButton:GetPropertyChangedSignal("AbsolutePosition"):Connect(function()
+    if busy or not toggleButton.Visible then return end
+    local origin = fx.AbsolutePosition
+    local screen = fx.AbsoluteSize
+    local size = toggleButton.AbsoluteSize
+    local pos = toggleButton.AbsolutePosition - origin
+
+    local x = math.clamp(pos.X, 0, math.max(0, screen.X - size.X))
+    local y = math.clamp(pos.Y, 0, math.max(0, screen.Y - size.Y))
+
+    if x ~= pos.X or y ~= pos.Y then
+        toggleButton.Position = UDim2.fromOffset(x + size.X / 2, y + size.Y / 2)
     end
 end)
 
