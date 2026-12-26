@@ -46,13 +46,56 @@ local PURPLE = Color3.fromRGB(35, 15, 55)
 
 local IMAGE_ID = "rbxthumb://type=Asset&id=73552351849290&w=420&h=420"
 
-local guiScale = 0.88
-local cornerPx = 10
+local SETTINGS_FILE = "HerobrineHub_settings.json"
+local savedSettings = {}
+pcall(function()
+    if isfile and readfile and isfile(SETTINGS_FILE) then
+        local data = HttpService:JSONDecode(readfile(SETTINGS_FILE))
+        if type(data) == "table" then savedSettings = data end
+    end
+end)
+
+local function savedNumber(value, minV, maxV, default)
+    if type(value) == "number" then
+        return math.clamp(value, minV, maxV)
+    end
+    return default
+end
+
+local function savedPos(value, defaultX, defaultY)
+    if type(value) == "table" and type(value[1]) == "number" and type(value[2]) == "number" then
+        return UDim2.new(math.clamp(value[1], 0, 1), 0, math.clamp(value[2], 0, 1), 0)
+    end
+    return UDim2.new(defaultX, 0, defaultY, 0)
+end
+
+local guiScale = savedNumber(savedSettings.scale, 0.6, 1.3, 0.88)
+local cornerPx = math.floor(savedNumber(savedSettings.corner, 0, 20, 10))
+local bgTransparency = savedNumber(savedSettings.bg, 0.05, 0.95, 0.55)
+local PARTICLE_COUNT = math.floor(savedNumber(savedSettings.particles, 50, 1000, 500))
+
+local savedColor = savedSettings.color
+if type(savedColor) == "table" and type(savedColor[1]) == "number"
+and type(savedColor[2]) == "number" and type(savedColor[3]) == "number" then
+    PURPLE = Color3.fromRGB(
+        math.floor(math.clamp(savedColor[1], 0, 255)),
+        math.floor(math.clamp(savedColor[2], 0, 255)),
+        math.floor(math.clamp(savedColor[3], 0, 255))
+    )
+end
+
+local PARTICLE_COLORS = {WHITE, WHITE, WHITE}
+local function updateParticleColors()
+    local h, sat = PURPLE:ToHSV()
+    PARTICLE_COLORS[2] = Color3.fromHSV(h, sat * 0.55, 0.95)
+    PARTICLE_COLORS[3] = Color3.fromHSV(h, sat * 0.8, 0.75)
+end
+updateParticleColors()
 local HUB_W, HUB_H = 230, 150
 local function R()
     return UDim.new(0, cornerPx)
 end
-local collapseHub, expandHub
+local collapseHub, expandHub, saveSettings
 local function addPad(frame)
     local pad = Instance.new("UIPadding")
     pad.PaddingTop = UDim.new(0, 2)
@@ -99,7 +142,7 @@ local main = Instance.new("Frame")
 main.Name = "Main"
 main.Size = UDim2.new(0, HUB_W, 0, HUB_H)
 main.AnchorPoint = Vector2.new(0.5, 0.5)
-main.Position = UDim2.new(0.5, 0, 0.5, 0)
+main.Position = savedPos(savedSettings.hub, 0.5, 0.5)
 main.BackgroundTransparency = 1
 main.BorderSizePixel = 0
 main.ClipsDescendants = true
@@ -134,7 +177,7 @@ bgCorner.Parent = backgroundImage
 local overlay = Instance.new("Frame")
 overlay.Size = UDim2.new(1, 0, 1, 0)
 overlay.BackgroundColor3 = PURPLE
-overlay.BackgroundTransparency = 0.55
+overlay.BackgroundTransparency = bgTransparency
 overlay.BorderSizePixel = 0
 overlay.ZIndex = 2
 overlay.Parent = main
@@ -880,7 +923,7 @@ end
 
 -- Executors: command engine
 local CMD_URLS = {
-    [";fechat"] = "https://raw.githubusercontent.com/gitBrrrt/Herobrine-Fe-Chat/refs/heads/main/Herobrine%20FE%20Chat",
+    [";fechat"] = "https://raw.githubusercontent.com/gitBrrrt/Herobrine-FE-Chat-Universal/refs/heads/main/Herobrine-FE-Chat-Universal",
     [";aimbot"] = "https://github.com/sovetskii-shashlik/Test/raw/main/ArceusAim.lua",
     [";fly2"] = "https://github.com/sovetskii-shashlik/Test/raw/main/FlyGui",
     [";bp5"] = "https://github.com/sovetskii-shashlik/Test/raw/main/Shashlik%20Bring%20Parts%20V2",
@@ -1403,6 +1446,36 @@ local function applyScale()
     end
 end
 
+local THEME_COLORS = {
+    {"Purple", 35, 15, 55},
+    {"Blue", 15, 30, 75},
+    {"Cyan", 10, 55, 70},
+    {"Green", 15, 55, 30},
+    {"Red", 75, 15, 20},
+    {"Orange", 85, 45, 10},
+    {"Pink", 80, 25, 65},
+    {"Gray", 45, 45, 52},
+    {"Black", 12, 12, 15},
+}
+
+local function sameColor(a, b)
+    return math.floor(a.R * 255 + 0.5) == math.floor(b.R * 255 + 0.5)
+        and math.floor(a.G * 255 + 0.5) == math.floor(b.G * 255 + 0.5)
+        and math.floor(a.B * 255 + 0.5) == math.floor(b.B * 255 + 0.5)
+end
+
+local function applyTheme(color)
+    local oldColor = PURPLE
+    if sameColor(oldColor, color) then return end
+    PURPLE = color
+    for _, d in ipairs(screenGui:GetDescendants()) do
+        if d:IsA("GuiObject") and d.Name ~= "Swatch" and sameColor(d.BackgroundColor3, oldColor) then
+            d.BackgroundColor3 = color
+        end
+    end
+    updateParticleColors()
+end
+
 local function createSettingsTab()
     local scroll = Instance.new("ScrollingFrame")
     scroll.Name = "SettingsScroll"
@@ -1462,8 +1535,8 @@ local function createSettingsTab()
         end
         refresh()
 
-        minus.Activated:Connect(function() onMinus() refresh() end)
-        plus.Activated:Connect(function() onPlus() refresh() end)
+        minus.Activated:Connect(function() onMinus() refresh() if saveSettings then saveSettings() end end)
+        plus.Activated:Connect(function() onPlus() refresh() if saveSettings then saveSettings() end end)
     end
 
     addSetting(1,
@@ -1480,6 +1553,94 @@ local function createSettingsTab()
         function() return "Size: " .. math.floor(guiScale * 100 + 0.5) .. "%" end,
         function() guiScale = math.max(0.6, math.floor((guiScale - 0.05) * 100 + 0.5) / 100) applyScale() end,
         function() guiScale = math.min(1.3, math.floor((guiScale + 0.05) * 100 + 0.5) / 100) applyScale() end)
+
+    addSetting(4,
+        function() return "Particles: " .. PARTICLE_COUNT end,
+        function() PARTICLE_COUNT = math.max(50, PARTICLE_COUNT - 50) end,
+        function() PARTICLE_COUNT = math.min(1000, PARTICLE_COUNT + 50) end)
+
+    local colorLabel = Instance.new("TextLabel")
+    colorLabel.Size = UDim2.new(1, -8, 0, 14)
+    colorLabel.BackgroundTransparency = 1
+    colorLabel.Text = "GUI color:"
+    colorLabel.TextColor3 = WHITE
+    colorLabel.TextSize = 9
+    colorLabel.Font = Enum.Font.GothamBold
+    colorLabel.TextXAlignment = Enum.TextXAlignment.Left
+    colorLabel.LayoutOrder = 5
+    colorLabel.ZIndex = 5
+    colorLabel.Parent = scroll
+
+    local swatches = Instance.new("Frame")
+    swatches.Size = UDim2.new(1, -8, 0, 0)
+    swatches.AutomaticSize = Enum.AutomaticSize.Y
+    swatches.BackgroundTransparency = 1
+    swatches.LayoutOrder = 6
+    swatches.ZIndex = 4
+    swatches.Parent = scroll
+
+    local grid = Instance.new("UIGridLayout")
+    grid.CellSize = UDim2.new(0, 26, 0, 18)
+    grid.CellPadding = UDim2.new(0, 3, 0, 3)
+    grid.SortOrder = Enum.SortOrder.LayoutOrder
+    grid.Parent = swatches
+
+    local rgbBox
+
+    local function showRgb()
+        if rgbBox then
+            rgbBox.Text = math.floor(PURPLE.R * 255 + 0.5) .. "," .. math.floor(PURPLE.G * 255 + 0.5) .. "," .. math.floor(PURPLE.B * 255 + 0.5)
+        end
+    end
+
+    for index, c in ipairs(THEME_COLORS) do
+        local swatch = Instance.new("TextButton")
+        swatch.Name = "Swatch"
+        swatch.Text = ""
+        swatch.BackgroundColor3 = Color3.fromRGB(c[2], c[3], c[4])
+        swatch.BorderSizePixel = 0
+        swatch.LayoutOrder = index
+        swatch.ZIndex = 5
+        swatch.Parent = swatches
+
+        local swatchCorner = Instance.new("UICorner")
+        swatchCorner.CornerRadius = R()
+        swatchCorner.Parent = swatch
+
+        local swatchStroke = Instance.new("UIStroke")
+        swatchStroke.Color = WHITE
+        swatchStroke.Thickness = 1.5
+        swatchStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+        swatchStroke.Parent = swatch
+
+        swatch.Activated:Connect(function()
+            applyTheme(Color3.fromRGB(c[2], c[3], c[4]))
+            showRgb()
+            if saveSettings then saveSettings() end
+        end)
+    end
+
+    rgbBox = Instance.new("TextBox")
+    rgbBox.Size = UDim2.new(1, -8, 0, 22)
+    rgbBox.PlaceholderText = "R,G,B (0-255)"
+    rgbBox.PlaceholderColor3 = Color3.fromRGB(190, 190, 190)
+    rgbBox.ClearTextOnFocus = false
+    rgbBox.TextSize = 9
+    rgbBox.LayoutOrder = 7
+    rgbBox.Parent = scroll
+    styleButton(rgbBox)
+    rgbBox.ZIndex = 5
+    showRgb()
+
+    rgbBox.FocusLost:Connect(function()
+        local r, g, b = rgbBox.Text:match("(%d+)%D+(%d+)%D+(%d+)")
+        r, g, b = tonumber(r), tonumber(g), tonumber(b)
+        if r and g and b then
+            applyTheme(Color3.fromRGB(math.clamp(r, 0, 255), math.clamp(g, 0, 255), math.clamp(b, 0, 255)))
+            if saveSettings then saveSettings() end
+        end
+        showRgb()
+    end)
 end
 
 local function showTab(name)
@@ -1553,7 +1714,7 @@ local toggleButton = Instance.new("ImageButton")
 toggleButton.Name = "H"
 toggleButton.Size = UDim2.new(0, 40, 0, 40)
 toggleButton.AnchorPoint = Vector2.new(0.5, 0.5)
-toggleButton.Position = UDim2.new(0.5, 0, 0.1, 0)
+toggleButton.Position = savedPos(savedSettings.circle, 0.5, 0.1)
 toggleButton.Image = IMAGE_ID
 toggleButton.ImageTransparency = 0
 toggleButton.ScaleType = Enum.ScaleType.Crop
@@ -1579,12 +1740,6 @@ toggleStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 toggleStroke.Parent = toggleButton
 
 -- частицы: хаб рассыпается в круг и собирается обратно
-local PARTICLE_COUNT = 560
-local PARTICLE_COLORS = {
-    WHITE,
-    Color3.fromRGB(170, 130, 230),
-    Color3.fromRGB(110, 70, 170),
-}
 local busy = false
 
 local function makeParticle(pos)
@@ -1647,6 +1802,36 @@ end
 local function posToVec(u)
     local sc = fx.AbsoluteSize
     return Vector2.new(u.X.Scale * sc.X + u.X.Offset, u.Y.Scale * sc.Y + u.Y.Offset)
+end
+
+local saveToken = 0
+saveSettings = function()
+    saveToken = saveToken + 1
+    local my = saveToken
+    task.delay(0.4, function()
+        if my ~= saveToken then return end
+        pcall(function()
+            if not writefile then return end
+            local sc = fx.AbsoluteSize
+            if sc.X <= 0 or sc.Y <= 0 then return end
+            local hub = posToVec(main.Position)
+            local circle = posToVec(toggleButton.Position)
+            local data = {
+                scale = guiScale,
+                corner = cornerPx,
+                bg = overlay.BackgroundTransparency,
+                particles = PARTICLE_COUNT,
+                color = {
+                    math.floor(PURPLE.R * 255 + 0.5),
+                    math.floor(PURPLE.G * 255 + 0.5),
+                    math.floor(PURPLE.B * 255 + 0.5),
+                },
+                hub = {hub.X / sc.X, hub.Y / sc.Y},
+                circle = {circle.X / sc.X, circle.Y / sc.Y},
+            }
+            writefile(SETTINGS_FILE, HttpService:JSONEncode(data))
+        end)
+    end)
 end
 
 -- у хаба и круга свои независимые позиции: частицы летят туда, где стоит круг
@@ -1725,6 +1910,7 @@ end)
 UserInputService.InputEnded:Connect(function(input)
     if input == pressInput then
         pressInput = nil
+        if saveSettings then saveSettings() end
         if (toggleButton.AbsolutePosition - pressPosition).Magnitude < 5 then
             expandHub()
         end
@@ -1745,6 +1931,7 @@ main.InputBegan:Connect(function(input)
         input.Changed:Connect(function()
             if input.UserInputState == Enum.UserInputState.End then
                 hubDragging = false
+                if saveSettings then saveSettings() end
             end
         end)
     end
