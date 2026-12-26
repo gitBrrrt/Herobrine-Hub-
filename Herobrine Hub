@@ -1579,7 +1579,7 @@ toggleStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 toggleStroke.Parent = toggleButton
 
 -- частицы: хаб рассыпается в круг и собирается обратно
-local PARTICLE_COUNT = 40
+local PARTICLE_COUNT = 360
 local PARTICLE_COLORS = {
     WHITE,
     Color3.fromRGB(170, 130, 230),
